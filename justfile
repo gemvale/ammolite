@@ -82,10 +82,7 @@ build-tests:
     cd ./{{test_core}} && {{tsdown}} -c tsdown.config.ts
 
 # Build packages
-build:
-    just build-core
-    just build-plugins
-    just build-tests
+build: build-core build-plugins build-tests
 
 # Format code
 fmt:
@@ -174,15 +171,17 @@ bench-merge:
     cd ./{{bench_merge}} && {{vitest}} bench --run
 
 # Run all benchmarks
-bench:
-    just bench-var
-    just bench-kf
-    just bench-style
-    just bench-merge
+bench: bench-var bench-kf bench-style bench-merge
 
-# Set packages version
-ver VER:
-    node ./scripts/set-ver.ts {{VER}}
+# Bump package versions
+ver VERSION:
+    pnpm version \
+        --no-git-tag-version \
+        --no-commit-hooks \
+        --no-git-checks \
+        --allow-same-version \
+        --recursive \
+        {{VERSION}}
 
 # Publish packages with dev tag as dry-run
 publish-dev-try:
@@ -241,8 +240,7 @@ clean-linux:
     rm -rf ./packages/*/dist
 
 # Clean builds (macOS)
-clean-macos:
-    just clean-linux
+clean-macos: clean-linux
 
 # Clean builds (Windows)
 clean-windows:
@@ -275,8 +273,7 @@ clean-all-linux:
     rm -rf ./node_modules
 
 # Clean everything (macOS)
-clean-all-macos:
-    just clean-all-linux
+clean-all-macos: clean-all-linux
 
 # Clean everything (Windows)
 clean-all-windows:
