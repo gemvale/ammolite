@@ -56,4 +56,4 @@ updates:
           - dependency-name: "postcss-preset-env"
       ignore:
           - dependency-name: "@types/node"
-            versions: [">=21"]
+            versions: [">=23"]

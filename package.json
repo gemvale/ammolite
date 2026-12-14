@@ -2,13 +2,11 @@
     "private": true,
     "devDependencies": {
         "@apst/biome": "~0.3.2",
-        "@apst/tsconfig": "~0.3.0",
-        "@apst/tsdown": "~0.5.0",
+        "@apst/tsconfig": "^1.0.0",
+        "@apst/tsdown": "~0.6.0",
         "@biomejs/biome": "^2.5.10",
-        "@types/node": "^20.19.43",
+        "@types/node": "^22.20.8",
         "tsdown": "catalog:dep",
-        "typedoc": "~0.28.20",
-        "typedoc-plugin-markdown": "^4.12.0",
         "typescript": "npm:@typescript/typescript6@^6.0.2",
         "typescript-native": "npm:typescript@^7.0.2"
     }
