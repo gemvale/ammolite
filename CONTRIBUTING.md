@@ -1,5 +1,3 @@
-[< Back](./README.md)
-
 # Contributing to Ammolite
 
 Thanks for your interest in contributing!
