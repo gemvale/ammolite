@@ -101,7 +101,12 @@ const emitPlugin = ({
         {
             name: `${name}/emit`,
             rollup: {
-                generateBundle,
+                // run after other CSS processors,
+                // so that the CSS asset can be merged instead of overwritten
+                generateBundle: {
+                    order: "post",
+                    handler: generateBundle,
+                },
             },
             rolldown: {
                 // @ts-expect-error rollup version unmatched

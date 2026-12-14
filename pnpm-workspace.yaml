@@ -30,8 +30,8 @@ catalogs:
         oxc-minify: ~0.135.0
         rolldown: ^1.0.0
         # tsdown
-        "@tsdown/css": ~0.23.1
-        tsdown: ~0.22.14
+        "@tsdown/css": ~0.23.10
+        tsdown: ~0.23.10
         # vite
         vitest: ^5.0.5
         vite-tsconfig-paths: ^6.1.0
@@ -41,7 +41,7 @@ catalogs:
         react: ^19.3.1
         react-dom: ^19.3.1
         # next
-        next: ^16.4.2
+        next: ^16.5.1
     dev:
         # unplugin
         webpack: 5.76.0

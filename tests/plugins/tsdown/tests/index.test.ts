@@ -1,5 +1,6 @@
 import type { CreatedPaths } from "@ammolite/test-core";
 
+import * as Fsp from "node:fs/promises";
 import * as Path from "node:path";
 
 import {
@@ -10,7 +11,7 @@ import {
 } from "@ammolite/test-core";
 import { ammolite } from "@ammolite/unplugin/rollup";
 import { build } from "tsdown";
-import { beforeAll, describe, it } from "vitest";
+import { beforeAll, describe, expect, it } from "vitest";
 
 const CWD: string = process.cwd();
 
@@ -58,5 +59,14 @@ describe("tsdown test", (): void => {
         const pathFile: string = Path.join(PATH_DIST, "index.css");
 
         await assertBuiltCss(pathFile);
+    });
+
+    it("should preserve original CSS file correctly", async (): Promise<void> => {
+        const pathFile: string = Path.join(PATH_DIST, "index.css");
+
+        const fileContent: string = await Fsp.readFile(pathFile, "utf-8");
+
+        // body { font-family: Arial, Helvetica, sans-serif; }
+        expect(fileContent).toMatch(/font-family:\s*Arial/);
     });
 });
