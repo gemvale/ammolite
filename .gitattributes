@@ -1,6 +1,7 @@
-# Set text files to use LF line endings
-* text eol=lf
+# Normalize line endings for text files
+* text=auto eol=lf
 
-# Image files
-*.ico binary
-*.png binary
+# Windows-native scripts
+*.bat text eol=crlf
+*.cmd text eol=crlf
+*.ps1 text eol=crlf

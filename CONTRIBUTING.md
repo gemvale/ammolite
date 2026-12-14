@@ -1,8 +1,8 @@
-# Contributing to Ammolite
+# Contributing Guide
 
-Thanks for your interest in contributing!
+Thanks for your interest!
 
-This is a guideline for contributing to Ammolite.
+This is a guideline for contributing to this repository.
 
 ## Before the Contribution
 
@@ -10,97 +10,18 @@ Please install the following dependencies:
 
 | Dependencies                                   | Description                            |
 | ---------------------------------------------- | -------------------------------------- |
-| [Node.js](https://nodejs.org/en)               | JavaScript runtime                     |
-| [pnpm](https://pnpm.io/)                       | Package manager for Node.js            |
+| [Node.js](https://nodejs.org)                  | JavaScript runtime                     |
+| [pnpm](https://pnpm.io)                        | Package manager for Node.js            |
 | [just](https://just.systems)                   | Command runner                         |
-| [ls-lint](https://ls-lint.org/)                | Linting tool for directories and files |
+| [ls-lint](https://ls-lint.org)                 | Linting tool for directories and files |
 | [typos-cli](https://github.com/crate-ci/typos) | Spell checker                          |
 
 ## Commands
 
-The following commands are available:
-
-### Installing
-
-This command will install Node.js dependencies.
-
-```sh
-just i
-```
-
-### Default Command
-
-This command will do linting, formatting and testing.
+Check the available commands with the following command:
 
 ```sh
 just
-```
-
-### Linting
-
-This command will lint the code.
-
-```sh
-just lint
-```
-
-### Formatting
-
-This command will format the code.
-
-```sh
-just fmt
-```
-
-### Building
-
-This command will build the code.
-
-```sh
-just build
-```
-
-### Testing
-
-This command will run all tests.
-
-```sh
-just test
-```
-
-### Benchmarking
-
-The following commands will run different benchmarks.
-
-```sh
-# Run variables benchmarks
-just bench-var
-
-# Run keyframes benchmarks
-just bench-kf
-
-# Run style benchmarks
-just bench-style
-
-# Run merge benchmarks
-just bench-merge
-
-# Run all benchmarks
-just bench
-```
-
-### Cleaning
-
-This command will clean the unnecessary files.
-
-```sh
-just clean
-```
-
-This command will clean all unnecessary files including the `node_modules` directory.
-
-```sh
-just clean-all
 ```
 
 ## Committing

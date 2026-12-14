@@ -16,9 +16,7 @@ ignore:
     - "**/node_modules"
     - dist
     - "**/dist"
-    - apis
     - "**/@types"
-    - "*.tsbuildinfo"
-    - "**/*.tsbuildinfo"
-    - "**/*.log"
-    - "**/pnpm-debug.log*"
+    - "**/@types.ts"
+    - "**/__fixtures__"
+    - "**/.vitest"

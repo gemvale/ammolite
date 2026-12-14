@@ -1,13 +1,15 @@
-# Caches
+# OS
 __MACOSX/
 .DS_Store
 
-# Modules
+# Dependencies
 node_modules/
 
-# Builds
+# Build
 dist/
+
+# Test
+.vitest/
 
 # Logs
 *.log
-pnpm-debug.log*

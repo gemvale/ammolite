@@ -4,11 +4,8 @@ extend-exclude = [
     ".github/",
     "__MACOSX/",
     ".DS_Store",
+    ".next/",
     "node_modules/",
     "dist/",
-    "apis/",
     "benchmarks/merge/src/index.ts",
-    "*.tsbuildinfo",
-    "*.log",
-    "pnpm-debug.log*",
 ]
