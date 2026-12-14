@@ -17,9 +17,9 @@ type CompileErrorOptions = Format<
 >;
 
 class CompileError extends Error {
-    override name: string = CompileError.name;
+    public override name: string = "CompileError";
 
-    constructor(options: CompileErrorOptions) {
+    public constructor(options: CompileErrorOptions) {
         const message: string = options.message ?? "Something went wrong";
 
         const file: string = options.context.file;
@@ -41,5 +41,6 @@ class CompileError extends Error {
     }
 }
 
-export type { CompileErrorOptions, CompleteCompileErrorOptions, Span };
+export type { Span } from "#/errors/internal";
+export type { CompileErrorOptions, CompleteCompileErrorOptions };
 export { CompileError };

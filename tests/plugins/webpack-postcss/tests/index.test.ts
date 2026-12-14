@@ -11,7 +11,7 @@ import {
 } from "@ammolite/test-core";
 import { AmmolitePlugin } from "@ammolite/unplugin/webpack";
 import MiniCssExtractPlugin from "mini-css-extract-plugin";
-import { beforeAll, describe, it } from "vitest";
+import { beforeAll, describe, expect, it } from "vitest";
 import webpack from "webpack";
 
 const CWD: string = process.cwd();
@@ -47,10 +47,7 @@ const buildWebpack = async (): Promise<void> => {
         entry: "./src/index.ts",
         devtool: false,
         resolve: {
-            extensions: [
-                ".ts",
-                ".js",
-            ],
+            extensions: [".ts", ".js"],
         },
         module: {
             rules: [
@@ -77,9 +74,7 @@ const buildWebpack = async (): Promise<void> => {
                             loader: "postcss-loader",
                             options: {
                                 postcssOptions: {
-                                    plugins: [
-                                        ammolitePostCSS(),
-                                    ],
+                                    plugins: [ammolitePostCSS()],
                                 },
                             },
                         },
@@ -108,14 +103,16 @@ const buildWebpack = async (): Promise<void> => {
         const compiler: webpack.Compiler = webpack(config);
 
         compiler.run((error?: Error | null, stats?: webpack.Stats): void => {
-            void compiler.close((closeError?: Error | null): void => {
-                if (error || closeError) {
-                    reject(error ?? closeError);
+            compiler.close((closeError?: Error | null): void => {
+                const failure: Error | null = error ?? closeError ?? null;
+
+                if (failure !== null) {
+                    reject(failure);
 
                     return;
                 }
 
-                if (stats?.hasErrors()) {
+                if (stats?.hasErrors() === true) {
                     const message: string = stats.toString({
                         all: false,
                         errors: true,
@@ -135,7 +132,7 @@ const buildWebpack = async (): Promise<void> => {
 
 describe("webpack test", (): void => {
     it("should build via webpack + PostCSS", async (): Promise<void> => {
-        await buildWebpack();
+        await expect(buildWebpack()).resolves.toBeUndefined();
     });
 
     it("should build JS file correctly", async (): Promise<void> => {

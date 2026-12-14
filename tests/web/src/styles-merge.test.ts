@@ -15,7 +15,7 @@ describe("web styles merge tests", (): void => {
     it("should merge styles with false values", (): void => {
         const stylesA: string = "abcd1234 efgh5678";
 
-        const stylesB: false = false;
+        const stylesB = false as const;
 
         const result: string = merge(stylesA, stylesB);
 

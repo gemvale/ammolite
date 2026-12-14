@@ -117,10 +117,9 @@ const createPlugin = (createOptions?: CreatePluginOptions): Plugin => {
         ];
     };
 
-    // biome-ignore lint/suspicious/noTsIgnore: vite version unmatched
-    // @ts-ignore vite version unmatched
     return createUnplugin(factory).vite;
 };
 
-export type { CreatePluginOptions, Plugin };
+export type { CreatePluginOptions } from "#/@types/create";
+export type { Plugin };
 export { createPlugin };

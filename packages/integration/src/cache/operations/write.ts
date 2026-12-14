@@ -19,7 +19,7 @@ type WriteCacheOptions = Format<Partial<CompleteWriteCacheOptions, "cwd">>;
 
 const writeCache = async (options: WriteCacheOptions): Promise<void> => {
     const storage: Storage = createStorage({
-        cwd: options?.cwd,
+        cwd: options.cwd,
     });
 
     await storage.set(options.file, {
@@ -27,7 +27,7 @@ const writeCache = async (options: WriteCacheOptions): Promise<void> => {
     });
 
     const signalFile: string = resolveCacheSignalFile({
-        cwd: options?.cwd,
+        cwd: options.cwd,
     });
 
     const signalDir: string = Path.dirname(signalFile);

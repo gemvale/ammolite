@@ -10,7 +10,7 @@ import {
     createPaths,
 } from "@ammolite/test-core";
 import { createRsbuild } from "@rsbuild/core";
-import { beforeAll, describe, it } from "vitest";
+import { beforeAll, describe, expect, it } from "vitest";
 
 const CWD: string = process.cwd();
 
@@ -43,9 +43,7 @@ const buildRsbuild = async (): Promise<void> => {
                     root: "dist",
                 },
             },
-            plugins: [
-                pluginAmmolite(),
-            ],
+            plugins: [pluginAmmolite()],
             tools: {
                 rspack: {
                     cache: false,
@@ -62,7 +60,7 @@ const buildRsbuild = async (): Promise<void> => {
 
 describe("rsbuild test", (): void => {
     it("should build via Rsbuild", async (): Promise<void> => {
-        await buildRsbuild();
+        await expect(buildRsbuild()).resolves.toBeUndefined();
     });
 
     it("should build JS file correctly", async (): Promise<void> => {

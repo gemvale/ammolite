@@ -31,13 +31,11 @@ const getPriority = (css: string): number => {
 /**
  * This function will sort CSS list by selector.
  *
- * For example, `:root { xxx }` and other `:root { xxx }` will be sorted together,
- * and `.xxx { xxx }` will be sorted after them.
+ * For example, `:root { xxx }` and other `:root { xxx }` will be sorted
+ * together, and `.xxx { xxx }` will be sorted after them.
  */
 const sortCssList = (cssList: string[]): string[] => {
-    return [
-        ...cssList,
-    ].sort((a: string, b: string): number => {
+    return [...cssList].toSorted((a: string, b: string): number => {
         const sa: CssBlock = parseCss(a);
         const sb: CssBlock = parseCss(b);
 
@@ -53,8 +51,8 @@ const sortCssList = (cssList: string[]): string[] => {
 /**
  * This function will merge CSS list by selector.
  *
- * For example, `:root { display: block }` and `:root { color: blue }`
- * will be merged to `:root { display: block; color: blue }`.
+ * For example, `:root { display: block }` and `:root { color: blue }` will be
+ * merged to `:root { display: block; color: blue }`.
  */
 const mergeCssList = (cssList: string[]): string[] => {
     const map: Map<string, Set<string>> = new Map();
@@ -62,7 +60,7 @@ const mergeCssList = (cssList: string[]): string[] => {
     for (let i: number = 0; i < cssList.length; i++) {
         const css: string | undefined = cssList[i];
 
-        if (!css) continue;
+        if (css === void 0 || css === "") continue;
 
         const { selector, body }: CssBlock = parseCss(css);
 

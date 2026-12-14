@@ -1,5 +1,6 @@
 import type { CreatedPaths } from "@ammolite/test-core";
 
+import * as Fs from "node:fs";
 import * as Path from "node:path";
 
 import ammolitePostCSS from "@ammolite/postcss";
@@ -11,7 +12,7 @@ import {
 } from "@ammolite/test-core";
 import { ammolite } from "@ammolite/unplugin/vite";
 import { build } from "vite";
-import { beforeAll, describe, it } from "vitest";
+import { beforeAll, describe, expect, it } from "vitest";
 
 const CWD: string = process.cwd();
 
@@ -56,6 +57,8 @@ describe("vite test", (): void => {
             },
             logLevel: "warn",
         });
+
+        expect(Fs.existsSync(PATH_DIST)).toBe(true);
     });
 
     it("should build JS file correctly", async (): Promise<void> => {

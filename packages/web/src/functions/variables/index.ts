@@ -34,8 +34,8 @@ type VariablesObject = Record<
  *     },
  * });
  *
- * vars.blue // var(--abcd1234)
- * vars.bg // var(--efgh5678)
+ * vars.blue; // var(--abcd1234)
+ * vars.bg; // var(--efgh5678)
  * ```
  */
 const variables = <V extends VariablesObject>(

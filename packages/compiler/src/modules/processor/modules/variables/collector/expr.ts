@@ -48,7 +48,7 @@ const handleExpression = (
         });
     }
     // ["xxx"]
-    else if (expr.type === "Literal") {
+    if (expr.type === "Literal") {
         if (expr.value === null) {
             throw new CompileError({
                 context: options.context,
@@ -65,7 +65,7 @@ const handleExpression = (
         };
     }
     // `xxx`
-    else if (expr.type === "TemplateLiteral") {
+    if (expr.type === "TemplateLiteral") {
         const collected: CollectTemplateLiteralResult = collectTemplateLiteral({
             context: options.context,
             program: options.program,
@@ -77,22 +77,22 @@ const handleExpression = (
         };
     }
     // xxx as xxx
-    else if (expr.type === "TSAsExpression") {
+    if (expr.type === "TSAsExpression") {
         return handleExpression({
             context: options.context,
             program: options.program,
             expr: expr.expression,
         });
-    } else {
-        throw new CompileError({
-            context: options.context,
-            span: {
-                start: expr.start,
-                end: expr.end,
-            },
-            message: `Unsupported expression type: ${expr.type}`,
-        });
     }
+
+    throw new CompileError({
+        context: options.context,
+        span: {
+            start: expr.start,
+            end: expr.end,
+        },
+        message: `Unsupported expression type: ${expr.type}`,
+    });
 };
 
 export type { HandleExpressionOptions, HandleExpressionResult };

@@ -15,7 +15,7 @@ const readCache = async (
     options: ReadCacheOptions,
 ): Promise<CacheResult | undefined> => {
     const storage: Storage = createStorage({
-        cwd: options?.cwd,
+        cwd: options.cwd,
     });
 
     return (await storage.get(options.file)) ?? void 0;
@@ -36,7 +36,7 @@ const readCaches = async (
     options: ReadCachesOptions,
 ): Promise<KeyValueCache[]> => {
     const storage: Storage = createStorage({
-        cwd: options?.cwd,
+        cwd: options.cwd,
     });
 
     const keys: string[] = await storage.getKeys();

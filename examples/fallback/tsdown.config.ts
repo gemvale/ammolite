@@ -16,7 +16,5 @@ export default defineConfig({
         entryFileNames: "[name].js",
         assetFileNames: "[name][extname]",
     },
-    plugins: [
-        ammolite(),
-    ],
+    plugins: [ammolite()],
 });

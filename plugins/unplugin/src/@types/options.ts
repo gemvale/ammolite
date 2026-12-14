@@ -4,8 +4,8 @@ type CompleteInputOptions = {
     /**
      * Array of packages/paths to include.
      *
-     * Packages/paths in `include` option will be
-     * overwritten by `exclude` option.
+     * Packages/paths in `include` option will be overwritten by `exclude`
+     * option.
      */
     include: readonly string[];
     /**

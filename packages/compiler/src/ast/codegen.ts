@@ -20,15 +20,22 @@ type SourceMap = {
 
 const isString = (value: string | null): value is string => value !== null;
 
-const toSourceMap = (map: any): SourceMap => {
+type PrintResult = {
+    code: string;
+    map: unknown;
+};
+
+const toSourceMap = (map: unknown): SourceMap => {
+    const sourceMap: SourceMap = map as SourceMap;
+
     return {
-        version: map.version,
-        sources: map.sources.filter(isString),
-        names: map.names,
-        mappings: map.mappings,
-        sourcesContent: map.sourcesContent.filter(isString),
-        toString: map.toString,
-        toUrl: map.toUrl,
+        version: sourceMap.version,
+        sources: sourceMap.sources.filter(isString),
+        names: sourceMap.names,
+        mappings: sourceMap.mappings,
+        sourcesContent: sourceMap.sourcesContent.filter(isString),
+        toString: sourceMap.toString,
+        toUrl: sourceMap.toUrl,
     };
 };
 
@@ -53,20 +60,28 @@ const codegen = (options: CodegenOptions): CodegenResult => {
 
     // tsx / jsx
     if (options.file.endsWith(".tsx") || options.file.endsWith(".jsx")) {
-        const { code, map } = print(options.program, tsx(), printOptions);
+        const result: PrintResult = print(
+            options.program,
+            tsx(),
+            printOptions,
+        ) as PrintResult;
 
         return {
-            code,
-            map: toSourceMap(map),
+            code: result.code,
+            map: toSourceMap(result.map),
         };
     }
 
     // ts / js
-    const { code, map } = print(options.program, ts(), printOptions);
+    const tsResult: PrintResult = print(
+        options.program,
+        ts(),
+        printOptions,
+    ) as PrintResult;
 
     return {
-        code,
-        map: toSourceMap(map),
+        code: tsResult.code,
+        map: toSourceMap(tsResult.map),
     };
 };
 

@@ -1,23 +1,19 @@
+import "#/styles/index.css";
+
 import type { Metadata } from "next";
 import type { NextFontWithVariable } from "next/dist/compiled/@next/font";
 import type * as React from "react";
 
 import { Geist, Geist_Mono } from "next/font/google";
 
-import "#/styles/index.css";
-
 const geistSans: NextFontWithVariable = Geist({
     variable: "--font-geist-sans",
-    subsets: [
-        "latin",
-    ],
+    subsets: ["latin"],
 });
 
 const geistMono: NextFontWithVariable = Geist_Mono({
     variable: "--font-geist-mono",
-    subsets: [
-        "latin",
-    ],
+    subsets: ["latin"],
 });
 
 export const metadata: Metadata = {
@@ -31,7 +27,7 @@ export default ({
     children: React.ReactNode;
 }>): React.JSX.Element => {
     return (
-        <html lang="en">
+        <html lang={"en"}>
             <body className={`${geistSans.variable} ${geistMono.variable}`}>
                 {children}
             </body>

@@ -84,10 +84,7 @@ const buildWebpack = async (options: BuildWebpackOptions): Promise<void> => {
         entry: "./src/index.ts",
         devtool: false,
         resolve: {
-            extensions: [
-                ".ts",
-                ".js",
-            ],
+            extensions: [".ts", ".js"],
         },
         module: {
             rules: [
@@ -102,10 +99,7 @@ const buildWebpack = async (options: BuildWebpackOptions): Promise<void> => {
                 {
                     test: /\.css$/i,
                     exclude: /node_modules/,
-                    use: [
-                        MiniCssExtractPlugin.loader,
-                        "css-loader",
-                    ],
+                    use: [MiniCssExtractPlugin.loader, "css-loader"],
                 },
             ],
         },
@@ -128,14 +122,16 @@ const buildWebpack = async (options: BuildWebpackOptions): Promise<void> => {
         const compiler: webpack.Compiler = webpack(config);
 
         compiler.run((error?: Error | null, stats?: webpack.Stats): void => {
-            void compiler.close((closeError?: Error | null): void => {
-                if (error || closeError) {
-                    reject(error ?? closeError);
+            compiler.close((closeError?: Error | null): void => {
+                const failure: Error | null = error ?? closeError ?? null;
+
+                if (failure !== null) {
+                    reject(failure);
 
                     return;
                 }
 
-                if (stats?.hasErrors()) {
+                if (stats?.hasErrors() === true) {
                     const message: string = stats.toString({
                         all: false,
                         errors: true,
@@ -159,6 +155,8 @@ describe("webpack test", (): void => {
             outDir: PATH_DIST,
             cssFilename: "index.css",
         });
+
+        await expect(Fsp.access(PATH_DIST)).resolves.toBeUndefined();
     });
 
     it("should build JS file correctly", async (): Promise<void> => {

@@ -1,8 +1,5 @@
 export type { JsDeclarationMode } from "#/@types/mode";
-export type {
-    CreatedPaths,
-    NextCreatedPaths,
-} from "#/@types/path";
+export type { CreatedPaths, NextCreatedPaths } from "#/@types/path";
 
 export {
     assertBuiltCss,

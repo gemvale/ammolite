@@ -53,12 +53,8 @@ describe("preprocessor variable declaration tests (default namespace)", (): void
         const { program: preprocessed } = preprocess({
             context,
             program,
-            namespaces: [
-                "x",
-            ],
-            includedFunctions: [
-                "y",
-            ],
+            namespaces: ["x"],
+            includedFunctions: ["y"],
             specifiers: [],
         });
 
@@ -117,12 +113,8 @@ describe("preprocessor variable declaration tests (default namespace)", (): void
         const { program: preprocessed } = preprocess({
             context,
             program,
-            namespaces: [
-                "x",
-            ],
-            includedFunctions: [
-                "y",
-            ],
+            namespaces: ["x"],
+            includedFunctions: ["y"],
             specifiers: [],
         });
 

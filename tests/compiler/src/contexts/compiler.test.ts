@@ -22,12 +22,7 @@ const createContext = (bundlerName: BundlerName) => {
 };
 
 describe("bundler tests", (): void => {
-    it.each([
-        "webpack",
-        "rspack",
-        "rollup",
-        "vite",
-    ] as const)(
+    it.for(["webpack", "rspack", "rollup", "vite"] as const)(
         "should resolve tsconfig paths for %s",
         (bundlerName: BundlerName): void => {
             const context: CompilerContext = createContext(bundlerName);

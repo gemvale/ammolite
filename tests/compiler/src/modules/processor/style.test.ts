@@ -218,7 +218,7 @@ describe("processor style tests", (): void => {
         );
     });
 
-    it("should process the style function with multiple member expressions  ", (): void => {
+    it("should process the style function with multiple member expressions", (): void => {
         const code = `
             const display = {
                 value: {

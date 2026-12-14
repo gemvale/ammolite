@@ -1,8 +1,8 @@
 import type { Expression, Program } from "oxc-parser";
 
+import type { VariableKeyValue } from "##/processor/variables/@types";
 import type { CompilerContext } from "#/contexts/compiler";
 import type { VarDeclInfo } from "#/modules/processor/functions/get-info";
-import type { VariableKeyValue } from "##/processor/variables/@types";
 
 import { CompileError } from "#/errors/compile";
 import { fixedFnv1a } from "#/modules/processor/functions/hash";
@@ -38,7 +38,7 @@ const handleLiteralValue = (
 
     // blue: "xxx"
 
-    let value: string = "";
+    let value: string;
 
     if (options.lit.value === null) {
         value = "null";

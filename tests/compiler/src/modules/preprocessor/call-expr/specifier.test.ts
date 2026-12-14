@@ -54,9 +54,7 @@ describe("preprocessor call expression tests (specifier)", (): void => {
             context,
             program,
             namespaces: [],
-            includedFunctions: [
-                "x",
-            ],
+            includedFunctions: ["x"],
             specifiers: [
                 {
                     imported: "x",
@@ -119,9 +117,7 @@ describe("preprocessor call expression tests (specifier)", (): void => {
             context,
             program,
             namespaces: [],
-            includedFunctions: [
-                "x",
-            ],
+            includedFunctions: ["x"],
             specifiers: [
                 {
                     imported: "x",

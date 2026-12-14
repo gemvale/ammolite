@@ -6,26 +6,32 @@
         "ammolite",
         "css",
         "css-in-js",
+        "javascript",
+        "js",
         "next",
         "next.js",
         "plugin",
         "ts",
-        "typescript",
-        "js",
-        "javascript"
+        "typescript"
     ],
     "homepage": "https://gemvale.github.io",
     "bugs": "https://github.com/gemvale/ammolite/issues",
-    "repository": {
-        "type": "git",
-        "url": "https://github.com/gemvale/ammolite.git",
-        "directory": "plugins/next"
-    },
     "license": "MIT",
     "author": {
         "name": "Alpheus",
         "email": "contact@alphe.us"
     },
+    "repository": {
+        "type": "git",
+        "url": "https://github.com/gemvale/ammolite.git",
+        "directory": "plugins/next"
+    },
+    "files": [
+        "dist"
+    ],
+    "main": "./dist/webpack.js",
+    "module": "./dist/webpack.mjs",
+    "types": "./dist/webpack.d.ts",
     "exports": {
         "./webpack": {
             "types": "./dist/webpack.d.ts",
@@ -39,12 +45,6 @@
         },
         "./package.json": "./package.json"
     },
-    "main": "./dist/webpack.js",
-    "module": "./dist/webpack.mjs",
-    "types": "./dist/webpack.d.ts",
-    "files": [
-        "dist"
-    ],
     "dependencies": {
         "@ammolite/unplugin": "workspace:~",
         "ts-vista": "catalog:dep"

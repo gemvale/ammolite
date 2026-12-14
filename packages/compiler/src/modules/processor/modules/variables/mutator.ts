@@ -6,11 +6,11 @@ import type {
     VariableDeclarator,
 } from "oxc-parser";
 
-import type { VarDeclInfo } from "#/modules/processor/functions/get-info";
 import type {
     VariableKeyValue,
     Variables,
 } from "##/processor/variables/@types";
+import type { VarDeclInfo } from "#/modules/processor/functions/get-info";
 
 import { cloneDeep } from "es-toolkit";
 
@@ -121,7 +121,7 @@ const mutateAllVariables = (
             if (info.fn !== "variables") continue;
 
             const variables: Variables | undefined = options.variablesList.find(
-                (variables: Variables): boolean => variables.id === info.id,
+                (item: Variables): boolean => item.id === info.id,
             );
 
             if (!variables) continue;

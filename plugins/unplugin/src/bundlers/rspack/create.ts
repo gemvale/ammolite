@@ -25,9 +25,7 @@ import { name as pkgName } from "#/root/package.json";
 
 type PluginOptions = Format<Omit<RawPluginOptions, "dev">>;
 
-type Plugin = {
-    new (options?: PluginOptions): RspackPluginInstance;
-};
+type Plugin = new (options?: PluginOptions) => RspackPluginInstance;
 
 const createPlugin = (createOptions?: CreatePluginOptions): Plugin => {
     const name: string = createOptions?.name ?? pkgName;
@@ -100,11 +98,11 @@ const createPlugin = (createOptions?: CreatePluginOptions): Plugin => {
     class PluginInstance implements RspackPluginInstance {
         private readonly plugin: RspackPluginInstance;
 
-        constructor(options?: PluginOptions) {
+        public constructor(options?: PluginOptions) {
             this.plugin = createUnplugin(factory).rspack(options);
         }
 
-        apply(compiler: Compiler): void {
+        public apply(compiler: Compiler): void {
             this.plugin.apply(compiler);
         }
     }
@@ -112,5 +110,6 @@ const createPlugin = (createOptions?: CreatePluginOptions): Plugin => {
     return PluginInstance;
 };
 
-export type { CreatePluginOptions, Plugin, PluginOptions };
+export type { CreatePluginOptions } from "#/@types/create";
+export type { Plugin, PluginOptions };
 export { createPlugin };

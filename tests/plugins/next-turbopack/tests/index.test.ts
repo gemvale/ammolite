@@ -12,7 +12,7 @@ import {
     createNextPaths,
     findBuiltFile,
 } from "@ammolite/test-core";
-import { beforeAll, describe, it } from "vitest";
+import { beforeAll, describe, expect, it } from "vitest";
 
 const CWD: string = process.cwd();
 
@@ -37,10 +37,7 @@ const buildNextTurbopack = async (): Promise<void> => {
     await new Promise<void>((resolve, reject): void => {
         const child: ChildProcessWithoutNullStreams = spawn(
             process.execPath,
-            [
-                PATH_NEXT_CLI,
-                "build",
-            ],
+            [PATH_NEXT_CLI, "build"],
             {
                 cwd: CWD,
                 env: {
@@ -91,7 +88,7 @@ const buildNextTurbopack = async (): Promise<void> => {
 
 describe("next turbopack test", (): void => {
     it("should build via Next.js Turbopack", async (): Promise<void> => {
-        await buildNextTurbopack();
+        await expect(buildNextTurbopack()).resolves.toBeUndefined();
     });
 
     it("should build HTML output correctly", async (): Promise<void> => {

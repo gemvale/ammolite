@@ -7,6 +7,7 @@ import type { PluginOptions } from "#/@types/options";
 import { createLogger } from "@ammolite/integration/log";
 
 import { cachePlugin } from "#/plugins/cache";
+
 import { name as pkgName } from "../package.json";
 
 type CompleteCreatePluginOptions = {

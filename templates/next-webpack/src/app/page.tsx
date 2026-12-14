@@ -9,62 +9,72 @@ export default (): React.JSX.Element => {
             <main className={main}>
                 <Image
                     className={logo}
-                    src="/next.svg"
-                    alt="Next.js logo"
+                    src={"/next.svg"}
+                    alt={"Next.js logo"}
                     width={100}
                     height={20}
                     priority
                 />
                 <div className={intro}>
                     <h1 className={introH1}>
-                        To get started, edit the page.tsx file.
+                        {"To get started, edit the page.tsx file."}
                     </h1>
                     <p className={introP}>
-                        Looking for a starting point or more instructions? Head
-                        over to{" "}
+                        {
+                            "Looking for a starting point or more instructions? Head"
+                        }
+                        {"over to"}{" "}
                         <a
                             className={introA}
-                            href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-                            target="_blank"
-                            rel="noopener noreferrer"
+                            href={
+                                "https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
+                            }
+                            target={"_blank"}
+                            rel={"noopener noreferrer"}
                         >
-                            Templates
+                            {"Templates"}
                         </a>{" "}
-                        or the{" "}
+                        {"or the"}{" "}
                         <a
                             className={introA}
-                            href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-                            target="_blank"
-                            rel="noopener noreferrer"
+                            href={
+                                "https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
+                            }
+                            target={"_blank"}
+                            rel={"noopener noreferrer"}
                         >
-                            Learning
+                            {"Learning"}
                         </a>{" "}
-                        center.
+                        {"center."}
                     </p>
                 </div>
                 <div className={ctas}>
                     <a
                         className={merge(ctasA, primary)}
-                        href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-                        target="_blank"
-                        rel="noopener noreferrer"
+                        href={
+                            "https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
+                        }
+                        target={"_blank"}
+                        rel={"noopener noreferrer"}
                     >
                         <Image
                             className={logo}
-                            src="/vercel.svg"
-                            alt="Vercel logomark"
+                            src={"/vercel.svg"}
+                            alt={"Vercel logomark"}
                             width={16}
                             height={16}
                         />
-                        Deploy Now
+                        {"Deploy Now"}
                     </a>
                     <a
                         className={merge(ctasA, secondary)}
-                        href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-                        target="_blank"
-                        rel="noopener noreferrer"
+                        href={
+                            "https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
+                        }
+                        target={"_blank"}
+                        rel={"noopener noreferrer"}
                     >
-                        Documentation
+                        {"Documentation"}
                     </a>
                 </div>
             </main>

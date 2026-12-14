@@ -11,5 +11,6 @@ const parse = (options: ParseOptions): ParseResult => {
     return parseSync(options.file, options.code);
 };
 
-export type { ParseOptions, ParseResult };
+export type { ParseResult } from "oxc-parser";
+export type { ParseOptions };
 export { parse };

@@ -1,13 +1,13 @@
 import type { Expression, Program } from "oxc-parser";
 
+import type { VariableKeyValue } from "##/processor/variables/@types";
 import type { CompilerContext } from "#/contexts/compiler";
 import type { VarDeclInfo } from "#/modules/processor/functions/get-info";
-import type { VariableKeyValue } from "##/processor/variables/@types";
 
-import { CompileError } from "#/errors/compile";
 import { handleIdentValue } from "##/processor/variables/collector/value/ident";
 import { handleLiteralValue } from "##/processor/variables/collector/value/lit";
 import { handleObjectValue } from "##/processor/variables/collector/value/object";
+import { CompileError } from "#/errors/compile";
 
 type HandleKeyValueOptions = {
     context: CompilerContext;
@@ -22,9 +22,9 @@ type HandleKeyValueResult = {
     keyValues: VariableKeyValue[];
 };
 
-const handleKeyValue = (
-    options: HandleKeyValueOptions,
-): HandleKeyValueResult => {
+type HandleKeyValue = (options: HandleKeyValueOptions) => HandleKeyValueResult;
+
+const handleKeyValue: HandleKeyValue = (options) => {
     const value: Expression = options.value;
 
     // blue: "xxx"
@@ -35,21 +35,23 @@ const handleKeyValue = (
         });
     }
     // blue: x,
-    else if (value.type === "Identifier") {
+    if (value.type === "Identifier") {
         return handleIdentValue({
             ...options,
             ident: value,
+            handleKeyValue,
         });
     }
     // blue: { default: "xxx" },
-    else if (value.type === "ObjectExpression") {
+    if (value.type === "ObjectExpression") {
         return handleObjectValue({
             ...options,
             object: value,
+            handleKeyValue,
         });
     }
     // blue: "xxx" as const
-    else if (value.type === "TSAsExpression") {
+    if (value.type === "TSAsExpression") {
         return handleKeyValue({
             ...options,
             value: value.expression,
@@ -66,5 +68,5 @@ const handleKeyValue = (
     });
 };
 
-export type { HandleKeyValueOptions, HandleKeyValueResult };
+export type { HandleKeyValue, HandleKeyValueOptions, HandleKeyValueResult };
 export { handleKeyValue };

@@ -3,7 +3,7 @@ import type { RolldownOptions } from "rolldown";
 import { ammolite } from "@ammolite/unplugin/rollup";
 import { defineConfig } from "rolldown";
 
-const options: RolldownOptions = {
+const options = {
     input: "./src/index.ts",
     output: {
         cleanDir: true,
@@ -15,10 +15,8 @@ const options: RolldownOptions = {
     experimental: {
         attachDebugInfo: "none",
     },
-    plugins: [
-        ammolite(),
-    ],
-};
+    plugins: [ammolite()],
+} satisfies RolldownOptions;
 
 export default defineConfig([
     options,

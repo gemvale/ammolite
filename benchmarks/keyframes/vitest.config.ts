@@ -3,15 +3,10 @@ import { defineConfig } from "vitest/config";
 
 export default defineConfig({
     optimizeDeps: {
-        exclude: [
-            "@ammolite/integration",
-            "ammolite",
-        ],
+        exclude: ["@ammolite/integration", "ammolite"],
     },
     test: {
         logHeapUsage: true,
     },
-    plugins: [
-        tsconfigPath(),
-    ],
+    plugins: [tsconfigPath()],
 });

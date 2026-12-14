@@ -72,11 +72,11 @@ describe("vite test", (): void => {
                     },
                 },
             },
-            plugins: [
-                ammolite(),
-            ],
+            plugins: [ammolite()],
             logLevel: "warn",
         });
+
+        await expect(Fsp.access(PATH_DIST)).resolves.toBeUndefined();
     });
 
     it("should build JS file correctly", async (): Promise<void> => {
@@ -122,9 +122,7 @@ describe("vite content-hash test", (): void => {
                         },
                     },
                 },
-                plugins: [
-                    ammolite(),
-                ],
+                plugins: [ammolite()],
                 logLevel: "warn",
             });
 
@@ -144,9 +142,7 @@ describe("vite content-hash test", (): void => {
                         },
                     },
                 },
-                plugins: [
-                    ammolite(),
-                ],
+                plugins: [ammolite()],
                 logLevel: "warn",
             });
 

@@ -1,14 +1,16 @@
 import type { ObjectExpression, Program } from "oxc-parser";
 
+import type { VariableKeyValue } from "##/processor/variables/@types";
+import type {
+    HandleKeyValue,
+    HandleKeyValueResult,
+} from "##/processor/variables/collector/key-value";
 import type { CompilerContext } from "#/contexts/compiler";
 import type { VarDeclInfo } from "#/modules/processor/functions/get-info";
 import type { HandleExpressionResult } from "#/modules/processor/modules/variables/collector/expr";
-import type { VariableKeyValue } from "##/processor/variables/@types";
-import type { HandleKeyValueResult } from "##/processor/variables/collector/key-value";
 
 import { CompileError } from "#/errors/compile";
 import { handleExpression } from "#/modules/processor/modules/variables/collector/expr";
-import { handleKeyValue } from "##/processor/variables/collector/key-value";
 
 type HandleObjectValueOptions = {
     context: CompilerContext;
@@ -17,10 +19,20 @@ type HandleObjectValueOptions = {
     selector: string;
     key: string;
     object: ObjectExpression;
+    handleKeyValue: HandleKeyValue;
 };
 
 type HandleObjectValueResult = {
     keyValues: VariableKeyValue[];
+};
+
+const isTruthyLiteral = (value: unknown): boolean => {
+    if (typeof value === "string") return value !== "";
+    if (typeof value === "number" || typeof value === "bigint") {
+        return value !== 0;
+    }
+    if (typeof value === "boolean") return value;
+    return value !== null && value !== void 0;
 };
 
 const handleObjectValue = (
@@ -56,19 +68,21 @@ const handleObjectValue = (
                 });
             }
 
-            const result: HandleExpressionResult = handleExpression({
+            const expressionResult: HandleExpressionResult = handleExpression({
                 context: options.context,
                 program: options.program,
                 expr: prop.key,
             });
 
-            selector = result.str;
+            selector = expressionResult.str;
         }
 
         // { "xxxx": "xxx" }
         else if (prop.key.type === "Literal") {
-            if (prop.key.value) {
-                selector = prop.key.value.toString();
+            const keyValue = prop.key.value;
+
+            if (keyValue !== null && isTruthyLiteral(keyValue)) {
+                selector = keyValue.toString();
             }
         }
 
@@ -93,7 +107,7 @@ const handleObjectValue = (
             selector = ":root";
         }
 
-        const result: HandleKeyValueResult = handleKeyValue({
+        const result: HandleKeyValueResult = options.handleKeyValue({
             context: options.context,
             info: options.info,
             program: options.program,

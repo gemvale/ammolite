@@ -37,10 +37,7 @@ describe("collector tests (specifier, esm)", (): void => {
             context,
             program,
             packageName: "p",
-            includedFunctions: [
-                "x",
-                "y",
-            ],
+            includedFunctions: ["x", "y"],
         });
 
         expect(isImported).toBe(true);
@@ -85,10 +82,7 @@ describe("collector tests (specifier, esm)", (): void => {
             context,
             program,
             packageName: "p",
-            includedFunctions: [
-                "x",
-                "y",
-            ],
+            includedFunctions: ["x", "y"],
         });
 
         expect(isImported).toBe(true);

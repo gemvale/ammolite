@@ -7,6 +7,7 @@ import { cloneDeep } from "es-toolkit";
 import { ARGS, FN, ID, SIGNATURE, VA } from "#/consts";
 import { CompileError } from "#/errors/compile";
 import { createObjectKeyValue } from "#/modules/preprocessor/preprocess/transform/helper/kv";
+
 import { createId } from "./helper/id";
 
 type TransformMemberExprOptions = {
@@ -59,7 +60,7 @@ const transformMemberExpr = (
 
     object.properties.push(va);
 
-    let fnName: string = "";
+    let fnName: string;
 
     // const abc = x.y({ ... });
     if (member.property.type === "Identifier") {

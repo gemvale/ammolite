@@ -1,5 +1,4 @@
 import type {
-    InputOptions,
     OutputOptions as WebpackOutputOptions,
     PluginOptions as WebpackPluginOptions,
 } from "@ammolite/unplugin/webpack";
@@ -16,4 +15,5 @@ type PluginOptions = Format<
     }
 >;
 
-export type { InputOptions, OutputOptions, PluginOptions };
+export type { InputOptions } from "@ammolite/unplugin/webpack";
+export type { OutputOptions, PluginOptions };

@@ -1,5 +1,5 @@
 import { merge } from "ammolite";
-import { bench } from "vitest";
+import { test } from "vitest";
 
 import {
     mergeValuesLarge,
@@ -7,14 +7,16 @@ import {
     mergeValuesSmall,
 } from "#/index";
 
-bench("merge-small", (): void => {
-    merge(...mergeValuesSmall);
-});
+test("merge", async ({ bench }): Promise<void> => {
+    await bench("merge-small", (): void => {
+        merge(...mergeValuesSmall);
+    }).run();
 
-bench("merge-nullable", (): void => {
-    merge(...mergeValuesNullable);
-});
+    await bench("merge-nullable", (): void => {
+        merge(...mergeValuesNullable);
+    }).run();
 
-bench("merge-large", (): void => {
-    merge(...mergeValuesLarge);
+    await bench("merge-large", (): void => {
+        merge(...mergeValuesLarge);
+    }).run();
 });

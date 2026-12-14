@@ -37,7 +37,8 @@ const htmlPlugin = ({
     });
 
     const injectHtml = (compiler: Compiler): void => {
-        const { Compilation, WebpackError } = compiler.webpack;
+        const { Compilation: WebpackCompilation, WebpackError } =
+            compiler.webpack;
 
         compiler.hooks.make.tap(name, (compilation: Compilation): void => {
             const getHashContent: GetHashContent = createGetHashContent({
@@ -48,7 +49,7 @@ const htmlPlugin = ({
             compilation.hooks.processAssets.tapPromise(
                 {
                     name,
-                    stage: Compilation.PROCESS_ASSETS_STAGE_ADDITIONAL,
+                    stage: WebpackCompilation.PROCESS_ASSETS_STAGE_ADDITIONAL,
                 },
                 async (): Promise<void> => {
                     try {
@@ -78,10 +79,21 @@ const htmlPlugin = ({
                             hooks.beforeEmit?.tapPromise(
                                 name,
                                 async ({ html, outputName, plugin }) => {
-                                    const href: string = (plugin as any)
-                                        ?.options?.hash
-                                        ? `/${asset.name}?${contentHash}`
-                                        : `/${asset.name}`;
+                                    const hashPlugin = plugin as
+                                        | {
+                                              options?: {
+                                                  hash?: string;
+                                              };
+                                          }
+                                        | undefined;
+
+                                    const hash: string | undefined =
+                                        hashPlugin?.options?.hash;
+
+                                    const href: string =
+                                        hash !== void 0 && hash !== ""
+                                            ? `/${asset.name}?${contentHash}`
+                                            : `/${asset.name}`;
 
                                     return {
                                         html: html.replace(

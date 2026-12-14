@@ -1,10 +1,16 @@
 import type { Partial } from "ts-vista";
 
-/** Variables setter. */
+/**
+ * Variables setter.
+ */
 type VariablesSetter = {
-    /** Inline styles as a single string. */
+    /**
+     * Inline styles as a single string.
+     */
     attrs: string;
-    /** Inline styles as an object with key-value pairs. */
+    /**
+     * Inline styles as an object with key-value pairs.
+     */
     props: object;
 };
 
@@ -29,23 +35,23 @@ type VariablesSetter = {
  * });
  * ```
  */
-const setVariables = <T extends Record<string, string>, PT extends Partial<T>>(
+const setVariables = <T extends Record<string, string>>(
     vars: T,
     newVars: Partial<Record<keyof T, string | number>>,
 ): VariablesSetter => {
-    const props: PT = {} as PT;
+    const props: Partial<T> = {} as Partial<T>;
 
     for (let i: number = 0; i < Object.keys(newVars).length; i++) {
         const key: string | undefined = Object.keys(newVars)[i];
 
-        if (!key) continue;
+        if (key === void 0 || key === "") continue;
 
         const varKey: string | undefined = vars[key]?.replace(
             /var\((--[a-zA-Z0-9-_]+)\)/g,
             "$1",
         );
 
-        if (!varKey) continue;
+        if (varKey === void 0 || varKey === "") continue;
 
         (props as Record<string, string>)[varKey] = newVars[key] as string;
     }

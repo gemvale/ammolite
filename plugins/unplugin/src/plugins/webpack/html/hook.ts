@@ -6,14 +6,14 @@ type GetHtmlHooksOptions = {
 };
 
 type HtmlBeforeEmitHook = {
-    tapPromise(
+    tapPromise: (
         name: string,
         handler: (data: {
             html: string;
             outputName: string;
             plugin: unknown;
         }) => Promise<unknown>,
-    ): void;
+    ) => void;
 };
 
 type HtmlCompilationHooks = {
@@ -26,21 +26,21 @@ const getHtmlHooks = ({
 }: GetHtmlHooksOptions): HtmlCompilationHooks[] => {
     const hooks: HtmlCompilationHooks[] = [];
 
-    for (const plugin of compiler.options.plugins ?? []) {
+    for (const plugin of compiler.options.plugins) {
         const anyPlugin = plugin as unknown as {
             constructor?: {
                 getCompilationHooks?: (
-                    compilation: Compilation,
+                    currentCompilation: Compilation,
                 ) => HtmlCompilationHooks;
             };
         };
 
-        if (anyPlugin?.constructor?.getCompilationHooks) {
+        if (anyPlugin.constructor?.getCompilationHooks) {
             try {
                 const result =
                     anyPlugin.constructor.getCompilationHooks(compilation);
 
-                if (result?.beforeEmit) {
+                if (result.beforeEmit) {
                     hooks.push(result);
                 }
             } catch {

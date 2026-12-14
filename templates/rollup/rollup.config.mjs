@@ -2,7 +2,9 @@ import { ammolite } from "@ammolite/unplugin/rollup";
 import typescript from "@rollup/plugin-typescript";
 import { defineConfig } from "rollup";
 
-/** @type {import("rollup").RollupOptions} */
+/**
+ * @satisfies {import("rollup").RollupOptions}
+ */
 const config = {
     input: "./src/index.ts",
     output: {

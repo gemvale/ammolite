@@ -20,9 +20,7 @@ const compilePlugin = ({
             transform: {
                 filter: {
                     id: {
-                        include: [
-                            FILTER_JS_ADVANCED,
-                        ],
+                        include: [FILTER_JS_ADVANCED],
                     },
                 },
                 async handler(

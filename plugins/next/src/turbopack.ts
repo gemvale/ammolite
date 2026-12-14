@@ -16,10 +16,7 @@ const appendLoader = (
     loader: TurbopackLoaderItem,
 ): TurbopackRuleConfigCollection => {
     if (Array.isArray(rule)) {
-        return [
-            ...rule,
-            loader,
-        ];
+        return [...rule, loader];
     }
 
     const baseRule: TurbopackRuleConfigItem = rule ?? {
@@ -28,10 +25,7 @@ const appendLoader = (
 
     return {
         ...baseRule,
-        loaders: [
-            ...baseRule.loaders,
-            loader,
-        ],
+        loaders: [...baseRule.loaders, loader],
     };
 };
 
@@ -51,12 +45,8 @@ const plugin = (
             loader: "@ammolite/unplugin/webpack/loader",
             options: {
                 cwd: options?.cwd ?? process.cwd(),
-                include: [
-                    ...(options?.include ?? []),
-                ],
-                exclude: [
-                    ...(options?.exclude ?? []),
-                ],
+                include: [...(options?.include ?? [])],
+                exclude: [...(options?.exclude ?? [])],
                 ...(typeof options?.tsconfigPath === "string"
                     ? {
                           tsconfigPath: options.tsconfigPath,

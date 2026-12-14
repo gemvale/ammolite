@@ -1,8 +1,8 @@
 set shell := ["bash", "-cu"]
 set windows-shell := ["pwsh", "-Command"]
 
-tsc := "pnpm exec tsc"
-biome := "pnpm exec biome"
+oxfmt := "pnpm exec oxfmt"
+oxlint := "pnpm exec oxlint"
 tsdown := "pnpm exec tsdown"
 vitest := "pnpm exec vitest"
 typedoc := "pnpm exec typedoc"
@@ -89,10 +89,10 @@ build:
 
 # Format code
 fmt:
-    {{biome}} check --write .
+    {{oxfmt}}
 
 # Lint with ls-lint
-lslint:
+ls-lint:
     cd ./{{compiler}}/src && ls-lint {{lsl_cfg}}
     cd ./{{integ}}/src && ls-lint {{lsl_cfg}}
     cd ./{{web}}/src && ls-lint {{lsl_cfg}}
@@ -122,30 +122,16 @@ lslint:
     cd ./{{tmpl_rolldown}}/src && ls-lint {{lsl_cfg}}
     cd ./{{tmpl_vite}}/src && ls-lint {{lsl_cfg}}
 
+# Lint with ls-lint
+lslint: ls-lint
+
 # Lint with typos-cli
 typos:
     typos
 
-# Lint with TypeScript Compiler
-tsc:
-    cd ./{{compiler}} && {{tsc}} --noEmit
-    cd ./{{integ}} && {{tsc}} --noEmit
-    cd ./{{web}} && {{tsc}} --noEmit
-
-    cd ./{{unplugin}} && {{tsc}} --noEmit
-    cd ./{{rsbuild}} && {{tsc}} --noEmit
-    cd ./{{next}} && {{tsc}} --noEmit
-    cd ./{{postcss}} && {{tsc}} --noEmit
-
-# Lint code
+# Lint code with type check
 lint:
-    just lslint
-    just typos
-    just tsc
-
-# Lint code with Biome
-lint-biome:
-    {{biome}} lint .
+    {{oxlint}} --fix --fix-suggestions --fix-dangerously
 
 # Run tests
 test:
@@ -169,11 +155,7 @@ test:
     cd ./{{test_web}} && {{vitest}} run
 
 # Check code
-check:
-    just build
-    just fmt
-    just lint
-    just test
+check: build fmt ls-lint typos lint test
 
 # Run variables benchmarks
 bench-var:

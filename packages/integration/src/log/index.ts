@@ -35,5 +35,6 @@ const createLogger = (options?: CreateLoggerOptions): Logger => {
     return logger;
 };
 
-export type { CreateLoggerOptions, Logger };
+export type { Logger } from "winston";
+export type { CreateLoggerOptions };
 export { createLogger };

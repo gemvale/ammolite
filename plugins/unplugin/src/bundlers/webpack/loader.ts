@@ -38,18 +38,16 @@ async function loader(
     const callback: ReturnType<LoaderContext<LoaderOptions>["async"]> =
         this.async();
 
-    if (!runtime) {
-        runtime = createRuntime({
-            bundler: {
-                name: "webpack",
-                version: Webpack.version ?? "0.0.0",
-            },
-            cwd: options.cwd,
-            include: options.include,
-            exclude: options.exclude,
-            tsconfigPath: options.tsconfigPath,
-        });
-    }
+    runtime ??= createRuntime({
+        bundler: {
+            name: "webpack",
+            version: Webpack.version,
+        },
+        cwd: options.cwd,
+        include: options.include,
+        exclude: options.exclude,
+        tsconfigPath: options.tsconfigPath,
+    });
 
     try {
         const result: CompileResult | undefined = await runtime.compile({

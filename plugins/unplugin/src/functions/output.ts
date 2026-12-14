@@ -15,15 +15,25 @@ type CompleteGetOutputOptions = {
 type GetOutputOptions = Format<Partial<CompleteGetOutputOptions>>;
 
 type Output = {
-    /** Whether the output is the default (non-modified) */
+    /**
+     * Whether the output is the default (non-modified)
+     */
     isDefault: boolean;
-    /** Output directory, such as `static/css` */
+    /**
+     * Output directory, such as `static/css`
+     */
     dir?: string;
-    /** Output file name without extension, such as `index` */
+    /**
+     * Output file name without extension, such as `index`
+     */
     base: string;
-    /** Output file extension, such as `.css` */
+    /**
+     * Output file extension, such as `.css`
+     */
     ext: string;
-    /** Output file name, such as `index.css` */
+    /**
+     * Output file name, such as `index.css`
+     */
     name: string;
 };
 
@@ -36,9 +46,12 @@ const getOutput = (options?: GetOutputOptions): Output => {
     const ext: string = parsed.ext || EXT_DEFAULT;
     const name: string = `${base}${ext}`;
 
-    const dir: string | undefined = options?.output?.dir
-        ? Path.join(options?.output?.dir)
-        : void 0;
+    const outputDir: string | undefined = options?.output?.dir;
+
+    const dir: string | undefined =
+        outputDir !== void 0 && outputDir !== ""
+            ? Path.join(outputDir)
+            : void 0;
 
     return {
         isDefault: options?.output === void 0,

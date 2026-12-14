@@ -5,7 +5,5 @@ export default defineConfig({
     test: {
         logHeapUsage: true,
     },
-    plugins: [
-        tsconfigPath(),
-    ],
+    plugins: [tsconfigPath()],
 });

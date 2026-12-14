@@ -1,6 +1,5 @@
 import type { Program } from "oxc-parser";
 
-import type { CompilerContext } from "#/contexts/compiler";
 import type { CollectAllKeyframesResult } from "##/processor/keyframes/collector";
 import type { CollectStylesResult } from "##/processor/style/collector";
 import type { ExportStylesResult } from "##/processor/style/exporter";
@@ -8,10 +7,10 @@ import type { MutateStylesResult } from "##/processor/style/mutator";
 import type { CollectAllVariablesResult } from "##/processor/variables/collector";
 import type { ExportAllVariablesResult } from "##/processor/variables/exporter";
 import type { MutateAllVariablesResult } from "##/processor/variables/mutator";
+import type { CompilerContext } from "#/contexts/compiler";
 
 import { cloneDeep } from "es-toolkit";
 
-import { transformCssList } from "#/modules/processor/css";
 import { collectAllKeyframes } from "##/processor/keyframes/collector";
 import { exportAllKeyframes } from "##/processor/keyframes/exporter";
 import { mutateAllKeyframes } from "##/processor/keyframes/mutator";
@@ -21,6 +20,7 @@ import { mutateStyles } from "##/processor/style/mutator";
 import { collectAllVariables } from "##/processor/variables/collector";
 import { exportAllVariables } from "##/processor/variables/exporter";
 import { mutateAllVariables } from "##/processor/variables/mutator";
+import { transformCssList } from "#/modules/processor/css";
 
 /**
  * Options for the `process` function.

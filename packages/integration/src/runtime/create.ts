@@ -145,11 +145,6 @@ const createRuntime = (coreOptions?: CreateRuntimeOptions) => {
 
 type Runtime = ReturnType<typeof createRuntime>;
 
-export type {
-    CompileOptions,
-    CompileResult,
-    CreateRuntimeOptions,
-    Runtime,
-    SourceMap,
-};
+export type { SourceMap } from "@ammolite/compiler";
+export type { CompileOptions, CompileResult, CreateRuntimeOptions, Runtime };
 export { createRuntime };

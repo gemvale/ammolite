@@ -1,8 +1,10 @@
+/// <reference types="vite/client" />
+
 import type { ViteHotContext } from "vite/types/hot.js";
 
 const PREFIX = "ammolite" as const;
 
-const hot: ViteHotContext | undefined = (import.meta as any).hot;
+const hot: ViteHotContext | undefined = import.meta.hot;
 
 if (hot) {
     // style

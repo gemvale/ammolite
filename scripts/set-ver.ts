@@ -10,10 +10,7 @@ type PackageJson = {
 
 const CWD: string = process.cwd();
 
-const ROOT_DIRS = [
-    "packages",
-    "plugins",
-] as const;
+const ROOT_DIRS = ["packages", "plugins"] as const;
 
 const printUsage = (): void => {
     console.log("");
@@ -32,16 +29,18 @@ const findPackageJsonPaths = async (
     for (let i: number = 0; i < ROOT_DIRS.length; i++) {
         const rootDir: string | undefined = ROOT_DIRS[i];
 
-        if (!rootDir) continue;
+        if (rootDir === void 0 || rootDir === "") continue;
 
         const rootPath: string = Path.join(cwd, rootDir);
 
-        const entries: readonly string[] = (await Fsp.readdir(rootPath)).sort();
+        const entries: readonly string[] = (
+            await Fsp.readdir(rootPath)
+        ).toSorted();
 
         for (let j: number = 0; j < entries.length; j++) {
             const entry: string | undefined = entries[j];
 
-            if (!entry) continue;
+            if (entry === void 0 || entry === "") continue;
 
             const packageDirPath: string = Path.join(rootPath, entry);
 
@@ -65,7 +64,7 @@ const updatePackageVersions = async (
     for (let i: number = 0; i < packageJsonPaths.length; i++) {
         const packageJsonPath: string | undefined = packageJsonPaths[i];
 
-        if (!packageJsonPath) continue;
+        if (packageJsonPath === void 0 || packageJsonPath === "") continue;
 
         const rawPackageJson: string = await Fsp.readFile(
             packageJsonPath,
@@ -117,4 +116,4 @@ const main = async (): Promise<void> => {
     console.log("");
 };
 
-main();
+void main();

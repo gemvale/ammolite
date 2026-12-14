@@ -1,5 +1,5 @@
-import { fixedFnv1a } from "#/modules/processor/functions/hash";
 import { isEnglishLetter } from "##/processor/style/collector/helper/letter";
+import { fixedFnv1a } from "#/modules/processor/functions/hash";
 
 const getValuesHash = (values: string[], length: number): string => {
     let allValues: string = "";
@@ -7,9 +7,9 @@ const getValuesHash = (values: string[], length: number): string => {
     for (let i: number = 0; i < values.length; i++) {
         const current: string | undefined = values[i];
 
-        if (!current) continue;
+        if (current === void 0 || current === "") continue;
 
-        allValues += values[i];
+        allValues += current;
     }
 
     return fixedFnv1a(allValues, length);
@@ -30,7 +30,10 @@ const createStyleNodeTitle = ({
     key,
     values,
 }: CreateStyleNodeTitleOptions): CreateStyleNodeTitleResult => {
-    const prefix: string = isEnglishLetter(key[0]) ? key[0] : "a";
+    const first: string | undefined = key[0];
+
+    const prefix: string =
+        first !== void 0 && isEnglishLetter(first) ? first : "a";
 
     let title: string;
 

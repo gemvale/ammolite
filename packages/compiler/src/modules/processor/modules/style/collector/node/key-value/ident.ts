@@ -1,11 +1,15 @@
 import type { Expression, IdentifierReference, Program } from "oxc-parser";
 
-import type { CompilerContext } from "#/contexts/compiler";
 import type { StyleNodePlan } from "##/processor/style/@types";
+import type {
+    CollectStyleNodePlans,
+    HandleKeyValue,
+    HandleKeyValues,
+} from "##/processor/style/collector/node/key-value";
+import type { CompilerContext } from "#/contexts/compiler";
 
 import { findInlineExpression } from "#/ast/expr";
 import { CompileError } from "#/errors/compile";
-import { handleKeyValue } from "##/processor/style/collector/node/key-value";
 
 type HandleIdentValueOptions = {
     context: CompilerContext;
@@ -13,6 +17,9 @@ type HandleIdentValueOptions = {
     selectors: readonly string[];
     key: string;
     ident: IdentifierReference;
+    handleKeyValue: HandleKeyValue;
+    handleKeyValues: HandleKeyValues;
+    collectStyleNodePlans: CollectStyleNodePlans;
 };
 
 type HandleIdentValueResult = {
@@ -58,25 +65,22 @@ const handleIdentValue = (
         return {
             plans: [
                 {
-                    selectors: [
-                        ...options.selectors,
-                    ],
+                    selectors: [...options.selectors],
                     key: options.key,
-                    values: [
-                        value,
-                    ],
+                    values: [value],
                 },
             ],
         };
-    } else {
-        return handleKeyValue({
-            context: options.context,
-            program: options.program,
-            selectors: options.selectors,
-            key: options.key,
-            value: expr,
-        });
     }
+    return options.handleKeyValue({
+        context: options.context,
+        program: options.program,
+        selectors: options.selectors,
+        key: options.key,
+        value: expr,
+        handleKeyValues: options.handleKeyValues,
+        collectStyleNodePlans: options.collectStyleNodePlans,
+    });
 };
 
 export type { HandleIdentValueOptions, HandleIdentValueResult };

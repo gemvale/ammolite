@@ -8,7 +8,7 @@ const styleNodeToCss = (node: StyleNode): string => {
     for (let i: number = 0; i < values.length; i++) {
         const value: string | undefined = values[i];
 
-        if (!value) continue;
+        if (value === void 0 || value === "") continue;
 
         kvParts.push(`${key}:${value};`);
     }
@@ -20,7 +20,7 @@ const styleNodeToCss = (node: StyleNode): string => {
     for (let i: number = 0; i < selectors.length; i++) {
         const selector: string | undefined = selectors[i];
 
-        if (!selector) continue;
+        if (selector === void 0 || selector === "") continue;
 
         resultParts.push(`${selector}{`);
     }
@@ -30,7 +30,7 @@ const styleNodeToCss = (node: StyleNode): string => {
     for (let i: number = 0; i < selectors.length; i++) {
         const selector: string | undefined = selectors[i];
 
-        if (!selector) continue;
+        if (selector === void 0 || selector === "") continue;
 
         resultParts.push("}");
     }

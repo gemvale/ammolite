@@ -90,9 +90,10 @@ const emitPlugin = ({
 
         this.emitFile({
             type: "asset",
-            fileName: output.dir
-                ? Path.join(output.dir ?? "", output.name)
-                : output.name,
+            fileName:
+                output.dir !== void 0 && output.dir !== ""
+                    ? Path.join(output.dir, output.name)
+                    : output.name,
             source: result,
         });
     }

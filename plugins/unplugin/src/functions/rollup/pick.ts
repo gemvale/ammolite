@@ -33,7 +33,7 @@ const pickAsset = ({
     for (let i: number = 0; i < keys.length; i++) {
         const key: string | undefined = keys[i];
 
-        if (!key) continue;
+        if (key === void 0 || key === "") continue;
 
         const asset: OutputAsset | OutputChunk | undefined = bundle[key];
 
@@ -49,7 +49,9 @@ const pickAsset = ({
             }
         } else {
             if (
-                (output.dir ? parsed.dir.includes(output.dir) : true) &&
+                (output.dir !== void 0 && output.dir !== ""
+                    ? parsed.dir.includes(output.dir)
+                    : true) &&
                 parsed.base === output.name
             ) {
                 return asset;

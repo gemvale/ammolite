@@ -1,9 +1,13 @@
 import type { MemberExpression, Program } from "oxc-parser";
 
-import type { CompilerContext } from "#/contexts/compiler";
 import type { StyleNodePlan } from "##/processor/style/@types";
+import type {
+    CollectStyleNodePlans,
+    HandleKeyValue,
+    HandleKeyValues,
+} from "##/processor/style/collector/node/key-value";
+import type { CompilerContext } from "#/contexts/compiler";
 
-import { handleKeyValue } from "##/processor/style/collector/node/key-value";
 import { collectMemberPath } from "##/processor/style/collector/node/key-value/member/collect";
 import { resolvePathToExpr } from "##/processor/style/collector/node/key-value/member/resolve";
 
@@ -13,6 +17,9 @@ type HandleMemberValueOptions = {
     selectors: readonly string[];
     key: string;
     member: MemberExpression;
+    handleKeyValue: HandleKeyValue;
+    handleKeyValues: HandleKeyValues;
+    collectStyleNodePlans: CollectStyleNodePlans;
 };
 
 type HandleMemberValueResult = {
@@ -35,12 +42,14 @@ const handleMemberValue = (
         path,
     });
 
-    return handleKeyValue({
+    return options.handleKeyValue({
         context: options.context,
         program: options.program,
         selectors: options.selectors,
         key: options.key,
         value: expr,
+        handleKeyValues: options.handleKeyValues,
+        collectStyleNodePlans: options.collectStyleNodePlans,
     });
 };
 

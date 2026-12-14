@@ -121,15 +121,15 @@ const getInfo = (options: GetInfoOptions): VarDeclInfo | undefined => {
 
     const id: string | undefined = getID(props);
 
-    if (!id) return void 0;
+    if (id === void 0 || id === "") return void 0;
 
     const va: string | undefined = getVA(props);
 
-    if (!va) return void 0;
+    if (va === void 0 || va === "") return void 0;
 
     const fn: string | undefined = getFN(props);
 
-    if (!fn) return void 0;
+    if (fn === void 0 || fn === "") return void 0;
 
     const args: (Expression | SpreadElement)[] | undefined =
         getArguments(props);

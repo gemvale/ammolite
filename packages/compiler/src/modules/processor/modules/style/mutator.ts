@@ -5,8 +5,8 @@ import type {
     VariableDeclarator,
 } from "oxc-parser";
 
-import type { VarDeclInfo } from "#/modules/processor/functions/get-info";
 import type { Style, StyleNode } from "##/processor/style/@types";
+import type { VarDeclInfo } from "#/modules/processor/functions/get-info";
 
 import { cloneDeep } from "es-toolkit";
 
@@ -68,7 +68,7 @@ const mutateStyles = (options: MutateStylesOptions): MutateStylesResult => {
             if (info.fn !== "style") continue;
 
             const style: Style | undefined = options.styles.find(
-                (style: Style): boolean => style.id === info.id,
+                (item: Style): boolean => item.id === info.id,
             );
 
             if (!style) continue;

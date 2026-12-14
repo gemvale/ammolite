@@ -8,7 +8,7 @@ const getPosition = (code: string, start: number): Position => {
 
     const lastLine: string | undefined = lines[lines.length - 1];
 
-    if (lastLine) {
+    if (lastLine !== void 0 && lastLine !== "") {
         return {
             line: lines.length,
             column: lastLine.length + 1,

@@ -7,8 +7,8 @@ import type {
     StringLiteral,
 } from "oxc-parser";
 
-import type { CompilerContext } from "#/contexts/compiler";
 import type { StyleNodePlan } from "##/processor/style/@types";
+import type { CompilerContext } from "#/contexts/compiler";
 
 import { CompileError } from "#/errors/compile";
 
@@ -46,13 +46,9 @@ const handleLiteralValue = (
     return {
         plans: [
             {
-                selectors: [
-                    ...options.selectors,
-                ],
+                selectors: [...options.selectors],
                 key: options.key,
-                values: [
-                    options.literal.value.toString(),
-                ],
+                values: [options.literal.value.toString()],
             },
         ],
     };

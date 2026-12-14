@@ -21,7 +21,8 @@ type StyleNodePlan = {
     /**
      * Style value with the possibility of adding fallback values.
      *
-     * For example, with the `display` key, it can be `["block"]` and `["flex", "grid"]`.
+     * For example, with the `display` key, it can be `["block"]` and `["flex",
+     * "grid"]`.
      */
     values: string[];
 };
@@ -48,9 +49,13 @@ type StyleNode = Format<
  * This carries a list of style nodes.
  */
 type Style = {
-    /** ID of the style. */
+    /**
+     * ID of the style.
+     */
     id: string;
-    /** Style nodes. */
+    /**
+     * Style nodes.
+     */
     children: StyleNode[];
 };
 

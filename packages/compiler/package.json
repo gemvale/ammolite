@@ -4,26 +4,32 @@
     "description": "A CSS-in-JS compiler",
     "keywords": [
         "ammolite",
+        "compiler",
         "css",
         "css-in-js",
-        "compiler",
-        "ts",
-        "typescript",
+        "javascript",
         "js",
-        "javascript"
+        "ts",
+        "typescript"
     ],
     "homepage": "https://gemvale.github.io",
     "bugs": "https://github.com/gemvale/ammolite/issues",
-    "repository": {
-        "type": "git",
-        "url": "https://github.com/gemvale/ammolite.git",
-        "directory": "packages/compiler"
-    },
     "license": "MIT",
     "author": {
         "name": "Alpheus",
         "email": "contact@alphe.us"
     },
+    "repository": {
+        "type": "git",
+        "url": "https://github.com/gemvale/ammolite.git",
+        "directory": "packages/compiler"
+    },
+    "files": [
+        "dist"
+    ],
+    "main": "./dist/index.js",
+    "module": "./dist/index.mjs",
+    "types": "./dist/index.d.ts",
     "exports": {
         ".": {
             "types": "./dist/index.d.ts",
@@ -77,12 +83,6 @@
         },
         "./package.json": "./package.json"
     },
-    "main": "./dist/index.js",
-    "module": "./dist/index.mjs",
-    "types": "./dist/index.d.ts",
-    "files": [
-        "dist"
-    ],
     "dependencies": {
         "es-toolkit": "catalog:dep",
         "esrap": "^2.2.0",

@@ -5,11 +5,14 @@ import type {
     Program,
 } from "oxc-parser";
 
-import type { CompilerContext } from "#/contexts/compiler";
 import type { StyleNodePlan } from "##/processor/style/@types";
+import type {
+    CollectStyleNodePlans,
+    HandleKeyValues,
+} from "##/processor/style/collector/node/key-value";
+import type { CompilerContext } from "#/contexts/compiler";
 
 import { CompileError } from "#/errors/compile";
-import { handleKeyValues } from "##/processor/style/collector/node/key-value";
 
 type HandleArrayValueOptions = {
     context: CompilerContext;
@@ -17,6 +20,8 @@ type HandleArrayValueOptions = {
     selectors: readonly string[];
     key: string;
     array: ArrayExpression;
+    handleKeyValues: HandleKeyValues;
+    collectStyleNodePlans: CollectStyleNodePlans;
 };
 
 type HandleArrayValueResult = {
@@ -49,12 +54,13 @@ const handleArrayValue = (
         values.push(element);
     }
 
-    const { plans } = handleKeyValues({
+    const { plans } = options.handleKeyValues({
         context: options.context,
         program: options.program,
         selectors: options.selectors,
         key: options.key,
         values,
+        collectStyleNodePlans: options.collectStyleNodePlans,
     });
 
     const plan: StyleNodePlan | undefined = plans[0];
@@ -70,7 +76,7 @@ const handleArrayValue = (
                 selectors: plan.selectors,
                 key: plan.key,
                 values: plans.flatMap(
-                    (plan: StyleNodePlan): string[] => plan.values,
+                    (item: StyleNodePlan): string[] => item.values,
                 ),
             },
         ],

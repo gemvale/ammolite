@@ -14,17 +14,11 @@ const cleanupPaths = async (paths: ReadonlyArray<string>): Promise<void> => {
 };
 
 const cleanupPluginArtifacts = async (paths: CreatedPaths): Promise<void> => {
-    await cleanupPaths([
-        paths.dist,
-        paths.ammolite,
-    ]);
+    await cleanupPaths([paths.dist, paths.ammolite]);
 };
 
 const cleanupNextArtifacts = async (paths: NextCreatedPaths): Promise<void> => {
-    await cleanupPaths([
-        paths.next,
-        paths.ammolite,
-    ]);
+    await cleanupPaths([paths.next, paths.ammolite]);
 };
 
 export { cleanupNextArtifacts, cleanupPluginArtifacts };

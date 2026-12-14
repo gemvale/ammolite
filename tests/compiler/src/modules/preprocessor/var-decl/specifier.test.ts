@@ -54,9 +54,7 @@ describe("preprocessor variable declaration tests (specifier)", (): void => {
             context,
             program,
             namespaces: [],
-            includedFunctions: [
-                "x",
-            ],
+            includedFunctions: ["x"],
             specifiers: [
                 {
                     imported: "x",
@@ -121,9 +119,7 @@ describe("preprocessor variable declaration tests (specifier)", (): void => {
             context,
             program,
             namespaces: [],
-            includedFunctions: [
-                "x",
-            ],
+            includedFunctions: ["x"],
             specifiers: [
                 {
                     imported: "x",

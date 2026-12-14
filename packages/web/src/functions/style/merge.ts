@@ -24,10 +24,19 @@ type StyleValue = string | false | null | undefined;
  * ```
  */
 const merge = (...styles: StyleValue[]): string => {
-    const map: Record<string, string> = Object.create(null);
+    const map: Record<string, string> = Object.create(null) as Record<
+        string,
+        string
+    >;
 
     for (const style of styles) {
-        if (!style) continue;
+        if (
+            style === void 0 ||
+            style === null ||
+            style === false ||
+            style === ""
+        )
+            continue;
 
         for (const cls of style.split(" ")) {
             if (!cls) continue;

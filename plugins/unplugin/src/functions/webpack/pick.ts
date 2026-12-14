@@ -29,12 +29,15 @@ const pickAsset = ({ assets, output }: PickAssetOptions): Asset | undefined => {
         } else {
             const parsedDir: string = normalizePath(parsed.dir);
 
-            const outputDir: string | undefined = output.dir
-                ? normalizePath(output.dir)
-                : void 0;
+            const outputDir: string | undefined =
+                output.dir !== void 0 && output.dir !== ""
+                    ? normalizePath(output.dir)
+                    : void 0;
 
             if (
-                (outputDir ? parsedDir.includes(outputDir) : true) &&
+                (outputDir !== void 0 && outputDir !== ""
+                    ? parsedDir.includes(outputDir)
+                    : true) &&
                 parsed.base === output.name
             ) {
                 return asset;

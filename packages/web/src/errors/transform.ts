@@ -1,7 +1,7 @@
 class TransformError extends Error {
-    override name: string = TransformError.name;
+    public override name: string = "TransformError";
 
-    constructor(functionName: string) {
+    public constructor(functionName: string) {
         let message: string = "";
 
         message += `The function "${functionName}" must be transformed at compile time, `;
@@ -12,8 +12,6 @@ class TransformError extends Error {
         super(message);
 
         if ("captureStackTrace" in Error) {
-            // biome-ignore lint/suspicious/noTsIgnore: tsgo specific error
-            // @ts-ignore 'Error.captureStackTrace' is of type 'unknown'. ts(18046)
             Error.captureStackTrace(this, TransformError);
         }
     }

@@ -7,16 +7,16 @@ import type {
     VariableDeclarator,
 } from "oxc-parser";
 
+import type { Keyframes } from "##/processor/keyframes/@types";
 import type { CompilerContext } from "#/contexts/compiler";
 import type { VarDeclInfo } from "#/modules/processor/functions/get-info";
-import type { Keyframes } from "##/processor/keyframes/@types";
 
 import { Visitor } from "oxc-parser";
 
-import { CompileError } from "#/errors/compile";
-import { getInfo } from "#/modules/processor/functions/get-info";
 import { collectKeyframesNodes } from "##/processor/keyframes/collector/node";
 import { createKeyframesTitle } from "##/processor/keyframes/collector/title";
+import { CompileError } from "#/errors/compile";
+import { getInfo } from "#/modules/processor/functions/get-info";
 
 type CollectKeyframesOptions = {
     context: CompilerContext;

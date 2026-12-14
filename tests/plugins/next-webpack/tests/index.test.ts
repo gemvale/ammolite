@@ -12,7 +12,7 @@ import {
     createNextPaths,
     findBuiltFile,
 } from "@ammolite/test-core";
-import { beforeAll, describe, it } from "vitest";
+import { beforeAll, describe, expect, it } from "vitest";
 
 const CWD: string = process.cwd();
 
@@ -37,11 +37,7 @@ const buildNextWebpack = async (): Promise<void> => {
     await new Promise<void>((resolve, reject): void => {
         const child: ChildProcessWithoutNullStreams = spawn(
             process.execPath,
-            [
-                PATH_NEXT_CLI,
-                "build",
-                "--webpack",
-            ],
+            [PATH_NEXT_CLI, "build", "--webpack"],
             {
                 cwd: CWD,
                 env: {
@@ -92,7 +88,7 @@ const buildNextWebpack = async (): Promise<void> => {
 
 describe("next webpack test", (): void => {
     it("should build via Next.js webpack", async (): Promise<void> => {
-        await buildNextWebpack();
+        await expect(buildNextWebpack()).resolves.toBeUndefined();
     });
 
     it("should build HTML output correctly", async (): Promise<void> => {

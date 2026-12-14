@@ -6,7 +6,7 @@ const App = (): React.JSX.Element => {
     return (
         <>
             {/* display: "flex", color: "#fff" */}
-            <div className={containerD}></div>
+            <div className={containerD} />
         </>
     );
 };

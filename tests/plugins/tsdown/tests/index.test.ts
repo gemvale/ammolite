@@ -42,11 +42,11 @@ describe("tsdown test", (): void => {
             css: {
                 fileName: "index.css",
             },
-            plugins: [
-                ammolite(),
-            ],
+            plugins: [ammolite()],
             logLevel: "warn",
         });
+
+        await expect(Fsp.access(PATH_DIST)).resolves.toBeUndefined();
     });
 
     it("should build JS file correctly", async (): Promise<void> => {

@@ -36,10 +36,14 @@ type CSSVariables = {
 
 type CSSObject = CSSProperties & CSSNested & CSSVariables;
 
-/** CSS. */
+/**
+ * CSS.
+ */
 type CSS = Format<CSSObject>;
 
-/** Keyframes. */
+/**
+ * Keyframes.
+ */
 type Keyframes = {
     [key in "from" | "to" | `${number}%` | number]?: CSSObject;
 };

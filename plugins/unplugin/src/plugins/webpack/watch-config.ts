@@ -53,10 +53,7 @@ const resolveManagedPaths = (raw?: readonly PathPattern[]): PathPattern[] => {
         return patterns;
     }
 
-    return [
-        ...patterns,
-        SNAPSHOT_MANAGED_PATHS_NODE_MODULES,
-    ];
+    return [...patterns, SNAPSHOT_MANAGED_PATHS_NODE_MODULES];
 };
 
 const watchConfigPlugin = ({
@@ -65,7 +62,7 @@ const watchConfigPlugin = ({
     const setWatchConfig = (compiler: Compiler): void => {
         compiler.hooks.afterEnvironment.tap(name, (): void => {
             const snapshot: NonNullable<Compiler["options"]["snapshot"]> =
-                compiler.options.snapshot ?? {};
+                compiler.options.snapshot;
 
             compiler.options.snapshot = {
                 ...snapshot,
@@ -74,7 +71,7 @@ const watchConfigPlugin = ({
 
             const watchOptions: NonNullable<
                 Compiler["options"]["watchOptions"]
-            > = compiler.options.watchOptions ?? {};
+            > = compiler.options.watchOptions;
 
             compiler.options.watchOptions = {
                 ...watchOptions,

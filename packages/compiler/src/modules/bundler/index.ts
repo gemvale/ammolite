@@ -46,8 +46,8 @@ type UserBundleOptions = {
     /**
      * Array of packages/paths to include.
      *
-     * Packages/paths in `include` option will be
-     * overwritten by `exclude` option.
+     * Packages/paths in `include` option will be overwritten by `exclude`
+     * option.
      */
     include: readonly string[];
     /**
@@ -69,7 +69,7 @@ type DynamicBundleOptions = {
      */
     file: string;
     /**
-     * preprocessed entry code.
+     * Preprocessed entry code.
      */
     code: string;
 };
@@ -103,7 +103,8 @@ type ResolveTsconfigPathOptions = {
 const resolveTsconfigPath = (
     options: ResolveTsconfigPathOptions,
 ): string | undefined => {
-    if (!options.tsconfigPath) return void 0;
+    if (options.tsconfigPath === void 0 || options.tsconfigPath === "")
+        return void 0;
 
     if (Path.isAbsolute(options.tsconfigPath)) {
         return options.tsconfigPath;

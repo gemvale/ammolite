@@ -37,10 +37,7 @@ describe("collector tests (specifier, cjs)", (): void => {
             context,
             program,
             packageName: "p",
-            includedFunctions: [
-                "x",
-                "y",
-            ],
+            includedFunctions: ["x", "y"],
         });
 
         expect(isImported).toBe(true);
@@ -85,10 +82,7 @@ describe("collector tests (specifier, cjs)", (): void => {
             context,
             program,
             packageName: "p",
-            includedFunctions: [
-                "x",
-                "y",
-            ],
+            includedFunctions: ["x", "y"],
         });
 
         expect(isImported).toBe(true);
@@ -133,16 +127,11 @@ describe("collector tests (specifier, cjs)", (): void => {
             context,
             program,
             packageName: "p",
-            includedFunctions: [
-                "y",
-                "z",
-            ],
+            includedFunctions: ["y", "z"],
         });
 
         expect(isImported).toBe(true);
-        expect(namespaces).toEqual([
-            "y",
-        ]);
+        expect(namespaces).toEqual(["y"]);
         expect(specifiers).toEqual([
             {
                 imported: "x",

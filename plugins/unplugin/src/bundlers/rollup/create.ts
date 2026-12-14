@@ -76,10 +76,9 @@ const createPlugin = (createOptions?: CreatePluginOptions): Plugin => {
         ];
     };
 
-    // biome-ignore lint/suspicious/noTsIgnore: rollup version unmatched
-    // @ts-ignore rollup version unmatched
     return createUnplugin(factory).rollup;
 };
 
-export type { CreatePluginOptions, Plugin, PluginOptions };
+export type { CreatePluginOptions } from "#/@types/create";
+export type { Plugin, PluginOptions };
 export { createPlugin };

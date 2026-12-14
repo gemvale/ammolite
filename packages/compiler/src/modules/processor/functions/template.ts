@@ -25,7 +25,7 @@ const expressionToString = (options: ExpressionToStringOptions): string => {
         return expr.value.toString();
     }
     // find inline expression
-    else if (expr.type === "Identifier") {
+    if (expr.type === "Identifier") {
         const inlineExpr: Expression | undefined = findInlineExpression({
             context: options.context,
             program: options.program,
@@ -52,7 +52,7 @@ const expressionToString = (options: ExpressionToStringOptions): string => {
         return result;
     }
     // as const
-    else if (expr.type === "TSAsExpression") {
+    if (expr.type === "TSAsExpression") {
         return expressionToString({
             context: options.context,
             program: options.program,
@@ -60,16 +60,14 @@ const expressionToString = (options: ExpressionToStringOptions): string => {
         });
     }
     // unsupported
-    else {
-        throw new CompileError({
-            context: options.context,
-            span: {
-                start: expr.start,
-                end: expr.end,
-            },
-            message: `Unsupported expression type: ${expr.type}`,
-        });
-    }
+    throw new CompileError({
+        context: options.context,
+        span: {
+            start: expr.start,
+            end: expr.end,
+        },
+        message: `Unsupported expression type: ${expr.type}`,
+    });
 };
 
 type CollectTemplateLiteralOptions = {

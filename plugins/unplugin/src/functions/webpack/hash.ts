@@ -17,7 +17,7 @@ const createGetHashContent = ({
     return (source: string): string => {
         const hash = compiler.webpack.util.createHash(hashFunction ?? "md5");
 
-        if (hashSalt) hash.update(hashSalt);
+        if (hashSalt !== void 0 && hashSalt !== "") hash.update(hashSalt);
 
         hash.update(source);
 

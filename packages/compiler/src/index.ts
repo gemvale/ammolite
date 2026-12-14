@@ -136,12 +136,12 @@ const compile = async (
     };
 };
 
+export type { SourceMap } from "#/ast/codegen";
 export type {
     CompileOptions,
     CompileResult,
     DynamicCompileOptions,
     PresetCompileOptions,
-    SourceMap,
     UserCompileOptions,
 };
 export { compile };

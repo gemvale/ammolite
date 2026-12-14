@@ -49,7 +49,7 @@ const createPlugin = (createOptions?: CreatePluginOptions) => {
         return {
             name,
             async setup(api: RsbuildPluginAPI): Promise<void> {
-                const Plugin = _createPlugin({
+                const PluginFactory = _createPlugin({
                     name: createOptions?.name ?? name,
                     runtime: createOptions?.runtime,
                 });
@@ -71,7 +71,7 @@ const createPlugin = (createOptions?: CreatePluginOptions) => {
                             tools: {
                                 rspack: {
                                     plugins: [
-                                        new Plugin({
+                                        new PluginFactory({
                                             ...options,
                                             output: {
                                                 ...userConfig.output,

@@ -29,8 +29,7 @@ const cachePlugin = ({
     runtime,
 }: CachePluginOptions): UnpluginOptions[] => {
     /**
-     *  emit: render css directly
-     * !emit: cache css for other processors
+     * Emit: render css directly !emit: cache css for other processors
      */
     if (emit) return [];
 
@@ -55,9 +54,7 @@ const cachePlugin = ({
             transform: {
                 filter: {
                     id: {
-                        include: [
-                            FILTER_JS_ADVANCED,
-                        ],
+                        include: [FILTER_JS_ADVANCED],
                     },
                 },
                 async handler(_code: string, id: string): Promise<void> {
@@ -67,7 +64,7 @@ const cachePlugin = ({
                         file,
                     });
 
-                    if (!result) return void 0;
+                    if (result === void 0 || result === "") return void 0;
 
                     await writeCache({
                         cwd: pathCwd,

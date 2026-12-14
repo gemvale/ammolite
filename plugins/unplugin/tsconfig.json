@@ -2,15 +2,9 @@
     "extends": "../../tsconfig.base.json",
     "compilerOptions": {
         "paths": {
-            "#/*": [
-                "./src/*"
-            ],
-            "#/root/*": [
-                "./*"
-            ]
+            "#/*": ["./src/*"],
+            "#/root/*": ["./*"]
         }
     },
-    "include": [
-        "./src/**/*"
-    ]
+    "include": ["./src/**/*"]
 }

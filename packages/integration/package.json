@@ -7,23 +7,29 @@
         "css",
         "css-in-js",
         "integration",
-        "ts",
-        "typescript",
+        "javascript",
         "js",
-        "javascript"
+        "ts",
+        "typescript"
     ],
     "homepage": "https://gemvale.github.io",
     "bugs": "https://github.com/gemvale/ammolite/issues",
-    "repository": {
-        "type": "git",
-        "url": "https://github.com/gemvale/ammolite.git",
-        "directory": "packages/integration"
-    },
     "license": "MIT",
     "author": {
         "name": "Alpheus",
         "email": "contact@alphe.us"
     },
+    "repository": {
+        "type": "git",
+        "url": "https://github.com/gemvale/ammolite.git",
+        "directory": "packages/integration"
+    },
+    "files": [
+        "dist"
+    ],
+    "main": "./dist/runtime.js",
+    "module": "./dist/runtime.mjs",
+    "types": "./dist/runtime.d.ts",
     "exports": {
         "./runtime": {
             "types": "./dist/runtime/index.d.ts",
@@ -47,12 +53,6 @@
         },
         "./package.json": "./package.json"
     },
-    "main": "./dist/runtime.js",
-    "module": "./dist/runtime.mjs",
-    "types": "./dist/runtime.d.ts",
-    "files": [
-        "dist"
-    ],
     "dependencies": {
         "@ammolite/compiler": "workspace:~",
         "es-toolkit": "catalog:dep",

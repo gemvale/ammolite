@@ -5,8 +5,8 @@ import type {
     VariableDeclarator,
 } from "oxc-parser";
 
-import type { VarDeclInfo } from "#/modules/processor/functions/get-info";
 import type { Keyframes } from "##/processor/keyframes/@types";
+import type { VarDeclInfo } from "#/modules/processor/functions/get-info";
 
 import { cloneDeep } from "es-toolkit";
 

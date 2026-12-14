@@ -82,7 +82,7 @@ const collect = (options: CollectOptions): CollectResult => {
 
                 // import { x } from "p";
                 // import { x as y } from "p";
-                else if (specifier.type === "ImportSpecifier") {
+                else {
                     if (specifier.imported.type === "Identifier") {
                         if (
                             !options.includedFunctions.includes(
@@ -168,7 +168,7 @@ const collect = (options: CollectOptions): CollectResult => {
                         }
 
                         // const { ...x } = require("p");
-                        else if (prop.type === "RestElement") {
+                        else {
                             if (prop.argument.type !== "Identifier") {
                                 throw new CompileError({
                                     context: options.context,
@@ -209,5 +209,6 @@ const collect = (options: CollectOptions): CollectResult => {
     };
 };
 
-export type { CollectOptions, CollectResult, Specifier };
+export type { Specifier } from "#/@types/specifier";
+export type { CollectOptions, CollectResult };
 export { collect };

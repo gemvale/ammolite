@@ -7,7 +7,7 @@ import { colors } from "../variables";
 export default (): React.JSX.Element => {
     return (
         <main
-            id="probe"
+            id={"probe"}
             className={container}
             data-bg={colors.bg}
             data-container={container}

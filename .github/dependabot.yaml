@@ -14,13 +14,16 @@ updates:
           prefix: "chore"
       allow:
           # root
-          - dependency-name: "@apst/biome"
+          - dependency-name: "@apst/oxfmt"
+          - dependency-name: "@apst/oxlint"
           - dependency-name: "@apst/tsconfig"
           - dependency-name: "@apst/tsdown"
-          - dependency-name: "@biomejs/biome"
           - dependency-name: "@tsdown/css"
           - dependency-name: "@types/node"
           - dependency-name: "@typescript/native-preview"
+          - dependency-name: "oxfmt"
+          - dependency-name: "oxlint"
+          - dependency-name: "oxlint-tsgolint"
           - dependency-name: "tsdown"
           - dependency-name: "typedoc"
           - dependency-name: "typedoc-plugin-markdown"

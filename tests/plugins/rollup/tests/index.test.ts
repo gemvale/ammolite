@@ -1,5 +1,6 @@
 import type { CreatedPaths } from "@ammolite/test-core";
 
+import * as Fs from "node:fs";
 import * as Path from "node:path";
 
 import {
@@ -11,7 +12,7 @@ import {
 import { ammolite } from "@ammolite/unplugin/rollup";
 import typescript from "@rollup/plugin-typescript";
 import { rollup } from "rollup";
-import { beforeAll, describe, it } from "vitest";
+import { beforeAll, describe, expect, it } from "vitest";
 
 const CWD: string = process.cwd();
 
@@ -45,6 +46,8 @@ describe("rollup test", (): void => {
         });
 
         await bundle.close();
+
+        expect(Fs.existsSync(PATH_DIST)).toBe(true);
     });
 
     it("should build JS file correctly", async (): Promise<void> => {

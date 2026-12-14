@@ -27,7 +27,7 @@ const plugin = (
                 };
 
                 if (typeof nextConfig?.webpack === "function") {
-                    return nextConfig.webpack(cfg, ctx);
+                    return nextConfig.webpack(cfg, ctx) as Configuration;
                 }
 
                 return cfg;

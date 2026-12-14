@@ -9,4 +9,6 @@ const abc: string = style({
     fontSize: sizes.m,
 });
 
-export { abc, colors, sizes };
+export { colors } from "./styles/color";
+export { sizes } from "./styles/size";
+export { abc };

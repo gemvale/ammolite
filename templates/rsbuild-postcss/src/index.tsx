@@ -1,9 +1,9 @@
+import "#/styles/index.css";
+
 import * as React from "react";
 import * as ReactDOM from "react-dom/client";
 
 import { App } from "#/app";
-
-import "#/styles/index.css";
 
 const rootEl: HTMLElement | null = document.getElementById("root");
 

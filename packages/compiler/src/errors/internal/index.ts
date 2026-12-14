@@ -21,13 +21,15 @@ type InternalCompileErrorOptions = Format<
 >;
 
 class InternalCompileError extends Error {
-    override name: string = InternalCompileError.name;
+    public override name: string = "InternalCompileError";
 
-    constructor(options: InternalCompileErrorOptions) {
+    public constructor(options: InternalCompileErrorOptions) {
         const message: string = options.message ?? "Something went wrong";
 
+        let result: string;
+
         if (!options.span) {
-            super(message);
+            result = message;
         } else {
             const file: string = options.context.file;
 
@@ -38,14 +40,14 @@ class InternalCompileError extends Error {
 
             const source: string = `${file}:${position.line}:${position.column}`;
 
-            let result: string = "";
+            result = "";
 
             result += `${message}\n\n`;
 
             result += ` --> ${source}\n`;
-
-            super(result);
         }
+
+        super(result);
     }
 }
 

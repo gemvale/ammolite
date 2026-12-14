@@ -107,7 +107,8 @@ const externalResolver = (options: ExternalResolverOptions): Plugin => {
              *
              * This is to avoid the following error on Windows:
              *
-             * [UNRESOLVED_ENTRY] Error: Entry module "src/app.tsx" cannot be external.
+             * [UNRESOLVED_ENTRY] Error: Entry module "src/app.tsx" cannot be
+             * external.
              */
             if (normalizeSource === normalizeTarget) {
                 return void 0;

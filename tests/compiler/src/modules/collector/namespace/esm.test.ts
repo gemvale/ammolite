@@ -37,16 +37,11 @@ describe("collector tests (namespace, esm)", (): void => {
             context,
             program,
             packageName: "p",
-            includedFunctions: [
-                "y",
-                "z",
-            ],
+            includedFunctions: ["y", "z"],
         });
 
         expect(isImported).toBe(true);
-        expect(namespaces).toEqual([
-            "x",
-        ]);
+        expect(namespaces).toEqual(["x"]);
         expect(specifiers).toEqual([] satisfies Specifier[]);
     });
 });

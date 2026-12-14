@@ -5,8 +5,8 @@ import { style } from "ammolite";
 const App = (): React.JSX.Element => {
     return (
         <div className={content}>
-            <h1 className={h1}>Rsbuild with React</h1>
-            <p className={p}>Start building amazing things with Rsbuild.</p>
+            <h1 className={h1}>{"Rsbuild with React"}</h1>
+            <p className={p}>{"Start building amazing things with Rsbuild."}</p>
         </div>
     );
 };

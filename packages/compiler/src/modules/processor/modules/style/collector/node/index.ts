@@ -6,14 +6,14 @@ import type {
     Program,
 } from "oxc-parser";
 
-import type { CompilerContext } from "#/contexts/compiler";
 import type { StyleNodePlan } from "##/processor/style/@types";
 import type { HandleKeyValuesResult } from "##/processor/style/collector/node/key-value";
+import type { CompilerContext } from "#/contexts/compiler";
 
-import { findInlineExpression } from "#/ast/expr";
-import { CompileError } from "#/errors/compile";
 import { isEnglishLetter } from "##/processor/style/collector/helper/letter";
 import { handleKeyValues } from "##/processor/style/collector/node/key-value";
+import { findInlineExpression } from "#/ast/expr";
+import { CompileError } from "#/errors/compile";
 
 const normalizeCssKey = (key: string): string => {
     let result: string = "";
@@ -21,7 +21,7 @@ const normalizeCssKey = (key: string): string => {
     for (let i: number = 0; i < key.length; i++) {
         const char: string | undefined = key[i];
 
-        if (!char) continue;
+        if (char === void 0) continue;
 
         // ignore non-alphabet
         if (!isEnglishLetter(char)) {
@@ -90,9 +90,8 @@ const collectPropStyleNodePlans = (
             program: options.program,
             selectors: options.selectors,
             key: prop.key.name,
-            values: [
-                value,
-            ],
+            values: [value],
+            collectStyleNodePlans,
         });
 
         return {
@@ -214,9 +213,8 @@ const collectPropStyleNodePlans = (
         program: options.program,
         selectors: options.selectors,
         key,
-        values: [
-            prop.value,
-        ],
+        values: [prop.value],
+        collectStyleNodePlans,
     });
 
     return {
@@ -235,9 +233,9 @@ type CollectStyleNodePlansResult = {
     plans: StyleNodePlan[];
 };
 
-const collectStyleNodePlans = (
+function collectStyleNodePlans(
     options: CollectStyleNodePlansOptions,
-): CollectStyleNodePlansResult => {
+): CollectStyleNodePlansResult {
     const plans: StyleNodePlan[] = [];
 
     for (let i: number = 0; i < options.object.properties.length; i++) {
@@ -271,7 +269,7 @@ const collectStyleNodePlans = (
     return {
         plans,
     };
-};
+}
 
 export type { CollectStyleNodePlansOptions, CollectStyleNodePlansResult };
 export { collectStyleNodePlans };

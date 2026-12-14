@@ -9,23 +9,23 @@ import type {
     VariableDeclarator,
 } from "oxc-parser";
 
-import type { CompilerContext } from "#/contexts/compiler";
-import type { VarDeclInfo } from "#/modules/processor/functions/get-info";
-import type { HandleExpressionResult } from "#/modules/processor/modules/variables/collector/expr";
 import type {
     VariableKeyValue,
     Variables,
 } from "##/processor/variables/@types";
 import type { HandleKeyValueResult } from "##/processor/variables/collector/key-value";
 import type { HandleIdentValueResult } from "##/processor/variables/collector/value/ident";
+import type { CompilerContext } from "#/contexts/compiler";
+import type { VarDeclInfo } from "#/modules/processor/functions/get-info";
+import type { HandleExpressionResult } from "#/modules/processor/modules/variables/collector/expr";
 
 import { Visitor } from "oxc-parser";
 
+import { handleKeyValue } from "##/processor/variables/collector/key-value";
+import { handleIdentValue } from "##/processor/variables/collector/value/ident";
 import { CompileError } from "#/errors/compile";
 import { getInfo } from "#/modules/processor/functions/get-info";
 import { handleExpression } from "#/modules/processor/modules/variables/collector/expr";
-import { handleKeyValue } from "##/processor/variables/collector/key-value";
-import { handleIdentValue } from "##/processor/variables/collector/value/ident";
 
 type CollectPropVariablesOptions = {
     context: CompilerContext;
@@ -59,17 +59,18 @@ const collectPropVariables = (
             });
         }
 
-        const result: HandleIdentValueResult = handleIdentValue({
+        const identResult: HandleIdentValueResult = handleIdentValue({
             context: options.context,
             info: options.info,
             program: options.program,
             selector,
             key: prop.key.name,
             ident: prop.key,
+            handleKeyValue,
         });
 
         return {
-            keyValues: result.keyValues,
+            keyValues: identResult.keyValues,
         };
     }
 
@@ -94,13 +95,13 @@ const collectPropVariables = (
         }
         // [blue]
         else if (prop.key.type === "Identifier") {
-            const result: HandleExpressionResult = handleExpression({
+            const expressionResult: HandleExpressionResult = handleExpression({
                 context: options.context,
                 program: options.program,
                 expr: prop.key,
             });
 
-            key = result.str;
+            key = expressionResult.str;
         }
         // unsupported
         else {
@@ -194,7 +195,7 @@ const collectVariables = (
             });
 
             keyValues.push(...result.keyValues);
-        } else if (prop.type === "SpreadElement") {
+        } else {
             // { ...preset }
 
             // TODO: support spread element

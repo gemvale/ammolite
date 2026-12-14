@@ -1,15 +1,17 @@
 import type { Expression, IdentifierReference, Program } from "oxc-parser";
 
+import type { VariableKeyValue } from "##/processor/variables/@types";
+import type {
+    HandleKeyValue,
+    HandleKeyValueResult,
+} from "##/processor/variables/collector/key-value";
+import type { HandleLiteralValueResult } from "##/processor/variables/collector/value/lit";
 import type { CompilerContext } from "#/contexts/compiler";
 import type { VarDeclInfo } from "#/modules/processor/functions/get-info";
-import type { VariableKeyValue } from "##/processor/variables/@types";
-import type { HandleKeyValueResult } from "##/processor/variables/collector/key-value";
-import type { HandleLiteralValueResult } from "##/processor/variables/collector/value/lit";
 
+import { handleLiteralValue } from "##/processor/variables/collector/value/lit";
 import { findInlineExpression } from "#/ast/expr";
 import { CompileError } from "#/errors/compile";
-import { handleKeyValue } from "##/processor/variables/collector/key-value";
-import { handleLiteralValue } from "##/processor/variables/collector/value/lit";
 
 type HandleIdentValueOptions = {
     context: CompilerContext;
@@ -18,6 +20,7 @@ type HandleIdentValueOptions = {
     selector: string;
     key: string;
     ident: IdentifierReference;
+    handleKeyValue: HandleKeyValue;
 };
 
 type HandleIdentValueResult = {
@@ -46,7 +49,7 @@ const handleIdentValue = (
 
     // blue: "xxx"
     if (expr.type === "Literal") {
-        const result: HandleLiteralValueResult = handleLiteralValue({
+        const literalResult: HandleLiteralValueResult = handleLiteralValue({
             context: options.context,
             info: options.info,
             program: options.program,
@@ -56,12 +59,12 @@ const handleIdentValue = (
         });
 
         return {
-            keyValues: result.keyValues,
+            keyValues: literalResult.keyValues,
         };
     }
 
     // blue: ???
-    const result: HandleKeyValueResult = handleKeyValue({
+    const result: HandleKeyValueResult = options.handleKeyValue({
         context: options.context,
         info: options.info,
         program: options.program,

@@ -8,15 +8,15 @@ const App = (): React.JSX.Element => {
         <>
             <div>
                 {/* default variable values are used here */}
-                <div className={container}></div>
+                <div className={container} />
             </div>
             <div style={darkTheme.props}>
                 {/* variable values are overridden in this scope */}
-                <div className={container}></div>
+                <div className={container} />
             </div>
             <div style={blueTheme.props}>
                 {/* variable values are overridden in this scope */}
-                <div className={container}></div>
+                <div className={container} />
             </div>
         </>
     );

@@ -1,6 +1,8 @@
 import { ammolite } from "@ammolite/next/webpack";
 
-/** @type {import("next").NextConfig} */
+/**
+ * @type {import("next").NextConfig}
+ */
 const nextConfig = {
     trailingSlash: false,
     images: {

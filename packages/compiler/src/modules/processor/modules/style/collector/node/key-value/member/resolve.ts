@@ -8,9 +8,9 @@ import type {
 
 import type { CompilerContext } from "#/contexts/compiler";
 
+import { collectMemberPath } from "##/processor/style/collector/node/key-value/member/collect";
 import { findInlineExpression } from "#/ast/expr";
 import { CompileError } from "#/errors/compile";
-import { collectMemberPath } from "##/processor/style/collector/node/key-value/member/collect";
 
 type FindInObjectOptions = {
     context: CompilerContext;
@@ -89,7 +89,7 @@ const resolvePathToExpr = (
 
     const rootName: string | undefined = options.path[0];
 
-    if (!rootName) {
+    if (rootName === void 0 || rootName === "") {
         throw new CompileError({
             context: options.context,
             span: {
@@ -122,7 +122,7 @@ const resolvePathToExpr = (
     while (current < options.path.length) {
         const segment: string | undefined = options.path[current];
 
-        if (!segment) break;
+        if (segment === void 0 || segment === "") break;
 
         if (currentExpr.type === "ObjectExpression") {
             currentExpr = findInObject({

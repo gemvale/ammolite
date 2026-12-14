@@ -73,9 +73,7 @@ minimumReleaseAge: 1440
 
 minimumReleaseAgeExclude:
     # config
-    - "@apst/biome"
-    - "@apst/tsconfig"
-    - "@apst/tsdown"
+    - "@apst/*"
     # core
     - "@typescript/*"
     - typescript

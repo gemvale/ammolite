@@ -5,15 +5,26 @@ const HtmlWebpackPlugin = require("html-webpack-plugin");
 const MiniCssExtractPlugin = require("mini-css-extract-plugin");
 const { AmmolitePlugin } = require("@ammolite/unplugin/webpack");
 
-/** @type {import("webpack").Configuration} */
+/**
+ * @param {unknown} _
+ * @param {{ mode?: string }} argv
+ * @returns {import("webpack").Configuration}
+ */
 const config = (_, argv) => {
-    /** @type {string} */
-    const mode = argv.mode || "development";
+    /**
+     * @type {string}
+     */
+    const mode =
+        argv.mode !== void 0 && argv.mode !== "" ? argv.mode : "development";
 
-    /** @type {boolean} */
+    /**
+     * @type {boolean}
+     */
     const isDev = mode === "development";
 
-    /** @type {import("@swc/core").Options} */
+    /**
+     * @type {import("@swc/core").Options}
+     */
     const swcOptions = {
         jsc: {
             parser: {
@@ -29,7 +40,9 @@ const config = (_, argv) => {
         },
     };
 
-    /** @type {import("webpack").Configuration["plugins"]} */
+    /**
+     * @type {import("webpack").Configuration["plugins"]}
+     */
     const plugins = [
         !isDev && new CleanWebpackPlugin(),
         new HtmlWebpackPlugin({
@@ -48,13 +61,7 @@ const config = (_, argv) => {
         mode,
         entry: "./src/index.tsx",
         resolve: {
-            extensions: [
-                ".tsx",
-                ".jsx",
-                ".ts",
-                ".js",
-                ".json",
-            ],
+            extensions: [".tsx", ".jsx", ".ts", ".js", ".json"],
         },
         module: {
             rules: [
@@ -69,10 +76,7 @@ const config = (_, argv) => {
                 {
                     test: /\.css$/i,
                     exclude: /node_modules/,
-                    use: [
-                        MiniCssExtractPlugin.loader,
-                        "css-loader",
-                    ],
+                    use: [MiniCssExtractPlugin.loader, "css-loader"],
                 },
                 {
                     test: /\.svg$/,

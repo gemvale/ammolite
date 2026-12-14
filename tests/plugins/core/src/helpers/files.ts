@@ -19,20 +19,18 @@ const collectFiles = async (pathDir: string): Promise<string[]> => {
             const pathEntry: string = Path.join(pathDir, entry.name);
 
             if (entry.isDirectory()) {
-                return collectFiles(pathEntry);
+                return await collectFiles(pathEntry);
             }
 
             if (!entry.isFile()) {
                 return [];
             }
 
-            return [
-                pathEntry,
-            ];
+            return [pathEntry];
         }),
     );
 
-    return results.flat().sort();
+    return results.flat().toSorted();
 };
 
 const findBuiltFile = async (
@@ -50,7 +48,7 @@ const findBuiltFile = async (
     const matchedFile: string | undefined = matchedFiles[0];
 
     if (typeof matchedFile !== "string") {
-        throw new Error(`Expected exactly one matched file in ${pathDir}`);
+        throw new TypeError(`Expected exactly one matched file in ${pathDir}`);
     }
 
     return matchedFile;

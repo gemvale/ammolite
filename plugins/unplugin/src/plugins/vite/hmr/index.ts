@@ -37,8 +37,7 @@ const hmrPlugin = ({
     // resolve entry
 
     function resolveEntryConfigResolved(config: ResolvedConfig): void {
-        const input: InputOption | undefined =
-            config.build.rollupOptions?.input;
+        const input: InputOption | undefined = config.build.rollupOptions.input;
 
         if (typeof input === "string") {
             entries.push(input);
@@ -50,9 +49,7 @@ const hmrPlugin = ({
     const resolveEntryTransform: Plugin["transform"] = {
         filter: {
             id: {
-                include: [
-                    FILTER_JS_ADVANCED,
-                ],
+                include: [FILTER_JS_ADVANCED],
                 exclude: [
                     /vite\/dist\/client\/client\./,
                     /vite\/dist\/client\/env\./,
@@ -69,9 +66,7 @@ const hmrPlugin = ({
     const injectHmrTransform: Plugin["transform"] = {
         filter: {
             id: {
-                include: [
-                    FILTER_JS_ADVANCED,
-                ],
+                include: [FILTER_JS_ADVANCED],
             },
         },
         async handler(
@@ -110,14 +105,16 @@ const hmrPlugin = ({
             isServerReady = true;
         });
 
-        devServer.ws.on(`${PREFIX}:init`, async (): Promise<void> => {
-            const data: string = await runtime.getAllCSS();
+        devServer.ws.on(`${PREFIX}:init`, (): void => {
+            void (async (): Promise<void> => {
+                const data: string = await runtime.getAllCSS();
 
-            devServer.ws.send({
-                type: "custom",
-                event: `${PREFIX}:style`,
-                data,
-            });
+                devServer.ws.send({
+                    type: "custom",
+                    event: `${PREFIX}:style`,
+                    data,
+                });
+            })();
         });
     }
 
@@ -125,9 +122,7 @@ const hmrPlugin = ({
         order: "post",
         filter: {
             id: {
-                include: [
-                    FILTER_JS_ADVANCED,
-                ],
+                include: [FILTER_JS_ADVANCED],
             },
         },
         async handler(): Promise<void> {
@@ -148,8 +143,6 @@ const hmrPlugin = ({
         {
             name: `${name}/hmr/resolve-entry`,
             vite: {
-                // biome-ignore lint/suspicious/noTsIgnore: vite version unmatched
-                // @ts-ignore vite version unmatched
                 configResolved: resolveEntryConfigResolved,
                 transform: resolveEntryTransform,
             },
@@ -172,8 +165,6 @@ const hmrPlugin = ({
         {
             name: `${name}/hmr/emit`,
             vite: {
-                // biome-ignore lint/suspicious/noTsIgnore: vite version unmatched
-                // @ts-ignore vite version unmatched
                 configureServer: emitHmrConfigureServer,
                 transform: emitHmrTransform,
             },

@@ -185,7 +185,7 @@ describe("processor variables tests", (): void => {
         );
     });
 
-    it("should process the variables function with multiple type of selectors and nesting ", (): void => {
+    it("should process the variables function with multiple type of selectors and nesting", (): void => {
         const code = `
             const themeName = "dark" as const;
             const htmlDark = \`html[theme=\${themeName}]\`;

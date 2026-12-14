@@ -1,7 +1,7 @@
+import LogoVite from "/vite.svg";
 import { keyframes, merge, style } from "ammolite";
 import * as React from "react";
 
-import LogoVite from "/vite.svg";
 import LogoReact from "./assets/react.svg";
 
 const App = (): React.JSX.Element => {
@@ -11,34 +11,37 @@ const App = (): React.JSX.Element => {
         <>
             <div>
                 <a
-                    href="https://vite.dev"
-                    target="_blank"
-                    rel="noopener"
+                    href={"https://vite.dev"}
+                    target={"_blank"}
+                    rel={"noopener noreferrer"}
                 >
                     <img
                         src={LogoVite}
                         className={logo}
-                        alt="Vite logo"
+                        alt={"Vite logo"}
                     />
                 </a>
                 <a
-                    href="https://react.dev"
-                    target="_blank"
-                    rel="noopener"
+                    href={"https://react.dev"}
+                    target={"_blank"}
+                    rel={"noopener noreferrer"}
                 >
                     <img
                         src={LogoReact}
                         className={merge(logo, logoReact)}
-                        alt="React logo"
+                        alt={"React logo"}
                     />
                 </a>
             </div>
             <h1>{"Vite + React"}</h1>
             <div className={card}>
                 <button
-                    type="button"
+                    type={"button"}
                     onClick={(): void =>
-                        setCount((count: number): number => count + 1)
+                        setCount(
+                            (previousCount: number): number =>
+                                previousCount + 1,
+                        )
                     }
                 >
                     {"count is "}

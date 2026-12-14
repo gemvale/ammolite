@@ -1,4 +1,6 @@
-/** @type {import("postcss-preset-env").pluginOptions} */
+/**
+ * @type {import("postcss-preset-env").pluginOptions}
+ */
 const presetEnvOptions = {
     autoprefixer: {
         flexbox: "no-2009",
@@ -9,20 +11,18 @@ const presetEnvOptions = {
     },
 };
 
-/** @type {import("@ammolite/postcss").PluginOptions} */
+/**
+ * @type {import("@ammolite/postcss").PluginOptions}
+ */
 const ammoliteOptions = {};
 
-/** @type {import("postcss-load-config").Config} */
+/**
+ * @type {import("postcss-load-config").Config}
+ */
 export default {
     plugins: [
-        [
-            "postcss-preset-env",
-            presetEnvOptions,
-        ],
+        ["postcss-preset-env", presetEnvOptions],
         "postcss-flexbugs-fixes",
-        [
-            "@ammolite/postcss",
-            ammoliteOptions,
-        ],
+        ["@ammolite/postcss", ammoliteOptions],
     ],
 };

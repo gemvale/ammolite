@@ -1,12 +1,12 @@
 {
     "name": "@ammolite/test-core",
     "private": true,
-    "scripts": {
-        "build": "tsdown -c tsdown.config.ts"
-    },
-    "dependencies": {
-        "vitest": "catalog:dep"
-    },
+    "files": [
+        "dist"
+    ],
+    "main": "./dist/index.js",
+    "module": "./dist/index.mjs",
+    "types": "./dist/index.d.ts",
     "exports": {
         ".": {
             "types": "./dist/index.d.ts",
@@ -15,10 +15,10 @@
         },
         "./package.json": "./package.json"
     },
-    "main": "./dist/index.js",
-    "module": "./dist/index.mjs",
-    "types": "./dist/index.d.ts",
-    "files": [
-        "dist"
-    ]
+    "scripts": {
+        "build": "tsdown -c tsdown.config.ts"
+    },
+    "dependencies": {
+        "vitest": "catalog:dep"
+    }
 }

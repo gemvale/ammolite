@@ -1,6 +1,6 @@
-/** @type {import("postcss-load-config").Config} */
+/**
+ * @type {import("postcss-load-config").Config}
+ */
 module.exports = {
-    plugins: [
-        require("@ammolite/postcss"),
-    ],
+    plugins: [require("@ammolite/postcss")],
 };

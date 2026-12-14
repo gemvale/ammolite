@@ -13,12 +13,12 @@ type ClearCacheOptions = Format<Partial<CompleteClearCacheOptions, "cwd">>;
 
 const clearCache = async (options: ClearCacheOptions): Promise<void> => {
     const storage: Storage = createStorage({
-        cwd: options?.cwd,
+        cwd: options.cwd,
     });
 
     try {
         await storage.removeItem(options.file);
-    } catch (_: unknown) {
+    } catch {
         // ignore rm errors
     }
 };
@@ -31,12 +31,12 @@ type ClearCachesOptions = Format<Partial<CompleteClearCachesOptions>>;
 
 const clearCaches = async (options: ClearCachesOptions): Promise<void> => {
     const storage: Storage = createStorage({
-        cwd: options?.cwd,
+        cwd: options.cwd,
     });
 
     try {
         await storage.clear();
-    } catch (_: unknown) {
+    } catch {
         // ignore rm errors
     }
 };

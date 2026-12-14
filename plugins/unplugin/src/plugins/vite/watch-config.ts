@@ -14,27 +14,23 @@ type CompleteWatchPluginOptions = {
 
 type WatchConfigPluginOptions = Format<CompleteWatchPluginOptions>;
 
+const config = (userConfig: UserConfig): UserConfig => {
+    return toMerged(userConfig, {
+        server: {
+            watch: {
+                ignored: [WATCH_IGNORED_PATTERN],
+            },
+        },
+    });
+};
+
 const watchConfigPlugin = ({
     name,
 }: WatchConfigPluginOptions): UnpluginOptions[] => {
-    const config = (config: UserConfig): UserConfig => {
-        return toMerged(config, {
-            server: {
-                watch: {
-                    ignored: [
-                        WATCH_IGNORED_PATTERN,
-                    ],
-                },
-            },
-        });
-    };
-
     return [
         {
             name: `${name}/watch-config`,
             vite: {
-                // biome-ignore lint/suspicious/noTsIgnore: vite version unmatched
-                // @ts-ignore vite version unmatched
                 config,
             },
             farm: {

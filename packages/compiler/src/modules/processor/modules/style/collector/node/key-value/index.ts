@@ -1,14 +1,22 @@
 import type { Expression, Program } from "oxc-parser";
 
-import type { CompilerContext } from "#/contexts/compiler";
 import type { StyleNodePlan } from "##/processor/style/@types";
+import type {
+    CollectStyleNodePlansOptions,
+    CollectStyleNodePlansResult,
+} from "##/processor/style/collector/node";
+import type { CompilerContext } from "#/contexts/compiler";
 
-import { CompileError } from "#/errors/compile";
 import { handleArrayValue } from "##/processor/style/collector/node/key-value/array";
 import { handleIdentValue } from "##/processor/style/collector/node/key-value/ident";
 import { handleLiteralValue } from "##/processor/style/collector/node/key-value/literal";
 import { handleMemberValue } from "##/processor/style/collector/node/key-value/member";
 import { handleObjectValue } from "##/processor/style/collector/node/key-value/object";
+import { CompileError } from "#/errors/compile";
+
+type CollectStyleNodePlans = (
+    options: CollectStyleNodePlansOptions,
+) => CollectStyleNodePlansResult;
 
 type HandleKeyValueOptions = {
     context: CompilerContext;
@@ -16,15 +24,17 @@ type HandleKeyValueOptions = {
     selectors: readonly string[];
     key: string;
     value: Expression;
+    handleKeyValues: HandleKeyValues;
+    collectStyleNodePlans: CollectStyleNodePlans;
 };
 
 type HandleKeyValueResult = {
     plans: StyleNodePlan[];
 };
 
-const handleKeyValue = (
-    options: HandleKeyValueOptions,
-): HandleKeyValueResult => {
+type HandleKeyValue = (options: HandleKeyValueOptions) => HandleKeyValueResult;
+
+const handleKeyValue: HandleKeyValue = (options) => {
     // display: "block";
     if (options.value.type === "Literal") {
         return handleLiteralValue({
@@ -35,64 +45,58 @@ const handleKeyValue = (
         });
     }
     // ".children": { ... }
-    else if (options.value.type === "ObjectExpression") {
+    if (options.value.type === "ObjectExpression") {
         return handleObjectValue({
-            context: options.context,
-            program: options.program,
-            selectors: options.selectors,
-            key: options.key,
+            ...options,
             object: options.value,
+            collectStyleNodePlans: options.collectStyleNodePlans,
         });
     }
     // display: ["grid", "flex"] => display: "flex"; display: "grid";
-    else if (options.value.type === "ArrayExpression") {
+    if (options.value.type === "ArrayExpression") {
         return handleArrayValue({
-            context: options.context,
-            program: options.program,
-            selectors: options.selectors,
-            key: options.key,
+            ...options,
             array: options.value,
+            handleKeyValues: options.handleKeyValues,
+            collectStyleNodePlans: options.collectStyleNodePlans,
         });
     }
     // abc.efg.xyz
-    else if (options.value.type === "MemberExpression") {
+    if (options.value.type === "MemberExpression") {
         return handleMemberValue({
-            context: options.context,
-            program: options.program,
-            selectors: options.selectors,
-            key: options.key,
+            ...options,
             member: options.value,
+            handleKeyValue,
+            handleKeyValues: options.handleKeyValues,
+            collectStyleNodePlans: options.collectStyleNodePlans,
         });
     }
     // external variable
-    else if (options.value.type === "Identifier") {
+    if (options.value.type === "Identifier") {
         return handleIdentValue({
-            context: options.context,
-            program: options.program,
-            selectors: options.selectors,
-            key: options.key,
+            ...options,
             ident: options.value,
+            handleKeyValue,
+            handleKeyValues: options.handleKeyValues,
+            collectStyleNodePlans: options.collectStyleNodePlans,
         });
     }
     // as ...
-    else if (options.value.type === "TSAsExpression") {
+    if (options.value.type === "TSAsExpression") {
         return handleKeyValue({
-            context: options.context,
-            program: options.program,
-            selectors: options.selectors,
-            key: options.key,
+            ...options,
             value: options.value.expression,
         });
-    } else {
-        throw new CompileError({
-            context: options.context,
-            span: {
-                start: options.value.start,
-                end: options.value.end,
-            },
-            message: `Unsupported property value type: ${options.value.type}`,
-        });
     }
+
+    throw new CompileError({
+        context: options.context,
+        span: {
+            start: options.value.start,
+            end: options.value.end,
+        },
+        message: `Unsupported property value type: ${options.value.type}`,
+    });
 };
 
 type HandleKeyValuesOptions = {
@@ -101,15 +105,18 @@ type HandleKeyValuesOptions = {
     selectors: readonly string[];
     key: string;
     values: readonly Expression[];
+    collectStyleNodePlans: CollectStyleNodePlans;
 };
 
 type HandleKeyValuesResult = {
     plans: StyleNodePlan[];
 };
 
-const handleKeyValues = (
+type HandleKeyValues = (
     options: HandleKeyValuesOptions,
-): HandleKeyValuesResult => {
+) => HandleKeyValuesResult;
+
+const handleKeyValues: HandleKeyValues = (options) => {
     const plans: StyleNodePlan[] = [];
 
     for (let i: number = 0; i < options.values.length; i++) {
@@ -118,11 +125,10 @@ const handleKeyValues = (
         if (!value) continue;
 
         const { plans: current } = handleKeyValue({
-            context: options.context,
-            program: options.program,
-            selectors: options.selectors,
-            key: options.key,
+            ...options,
             value,
+            handleKeyValues,
+            collectStyleNodePlans: options.collectStyleNodePlans,
         });
 
         plans.push(...current);
@@ -134,8 +140,11 @@ const handleKeyValues = (
 };
 
 export type {
+    CollectStyleNodePlans,
+    HandleKeyValue,
     HandleKeyValueOptions,
     HandleKeyValueResult,
+    HandleKeyValues,
     HandleKeyValuesOptions,
     HandleKeyValuesResult,
 };

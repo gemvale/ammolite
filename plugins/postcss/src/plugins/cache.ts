@@ -17,8 +17,8 @@ const RETRY_STABLE_MAX = 9 as const;
 const RETRY_STABLE_DELAY = 25 as const;
 const RETRY_STABLE_SNAPSHOT_MIN = 3 as const;
 
-const wait = (ms: number): Promise<void> => {
-    return new Promise((resolve): void => {
+const wait = async (ms: number): Promise<void> => {
+    return await new Promise((resolve): void => {
         setTimeout(resolve, ms);
     });
 };

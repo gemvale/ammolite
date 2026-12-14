@@ -1,5 +1,5 @@
-const OFFSET_BASIS = 2166136261 as const;
-const PRIME = 16777619 as const;
+const OFFSET_BASIS = 2_166_136_261 as const;
+const PRIME = 16_777_619 as const;
 
 const u32ToBase36 = (number: number): string => {
     let num: number = number >>> 0;
@@ -18,7 +18,7 @@ const u32ToBase36 = (number: number): string => {
 
     if (result.length === 0) result = "0";
 
-    return result.split("").reverse().join("");
+    return result.split("").toReversed().join("");
 };
 
 const fnv1a = (input: string): string => {

@@ -7,25 +7,31 @@
         "ammolite",
         "css",
         "css-in-js",
-        "unplugin",
+        "javascript",
+        "js",
         "plugin",
         "ts",
         "typescript",
-        "js",
-        "javascript"
+        "unplugin"
     ],
     "homepage": "https://gemvale.github.io",
     "bugs": "https://github.com/gemvale/ammolite/issues",
-    "repository": {
-        "type": "git",
-        "url": "https://github.com/gemvale/ammolite.git",
-        "directory": "plugins/unplugin"
-    },
     "license": "MIT",
     "author": {
         "name": "Alpheus",
         "email": "contact@alphe.us"
     },
+    "repository": {
+        "type": "git",
+        "url": "https://github.com/gemvale/ammolite.git",
+        "directory": "plugins/unplugin"
+    },
+    "files": [
+        "dist"
+    ],
+    "main": "./dist/rollup/index.js",
+    "module": "./dist/rollup/index.mjs",
+    "types": "./dist/rollup/index.d.ts",
     "exports": {
         ".": {
             "types": "./dist/rollup/index.d.ts",
@@ -79,12 +85,6 @@
         },
         "./package.json": "./package.json"
     },
-    "main": "./dist/rollup/index.js",
-    "module": "./dist/rollup/index.mjs",
-    "types": "./dist/rollup/index.d.ts",
-    "files": [
-        "dist"
-    ],
     "dependencies": {
         "@ammolite/integration": "workspace:~",
         "es-toolkit": "catalog:dep",

@@ -38,7 +38,8 @@ const emitPlugin = ({
     });
 
     const emitAsset = (compiler: Compiler): void => {
-        const { Compilation, WebpackError } = compiler.webpack;
+        const { Compilation: WebpackCompilation, WebpackError } =
+            compiler.webpack;
         const { RawSource } = compiler.webpack.sources;
 
         compiler.hooks.make.tap(name, (compilation: Compilation): void => {
@@ -50,7 +51,7 @@ const emitPlugin = ({
             compilation.hooks.processAssets.tapPromise(
                 {
                     name,
-                    stage: Compilation.PROCESS_ASSETS_STAGE_ADDITIONAL,
+                    stage: WebpackCompilation.PROCESS_ASSETS_STAGE_ADDITIONAL,
                 },
                 async (): Promise<void> => {
                     try {
@@ -62,7 +63,7 @@ const emitPlugin = ({
                         const contentHash: string = getHashContent(css);
 
                         const out: string = normalizePath(
-                            output.dir
+                            output.dir !== void 0 && output.dir !== ""
                                 ? Path.posix.join(output.dir, output.name)
                                 : output.name,
                         );

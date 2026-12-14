@@ -1,5 +1,6 @@
+import type { AcceptedPlugin } from "postcss";
+
 import { Processor } from "postcss";
-// @ts-expect-error no types
 import { default as minify } from "postcss-minify";
 
 type MinifyCSSOptions = {
@@ -11,9 +12,7 @@ type MinifyCSSResult = {
 };
 
 const minifyCSS = (options: MinifyCSSOptions): MinifyCSSResult => {
-    const processor: Processor = new Processor([
-        minify(),
-    ]);
+    const processor: Processor = new Processor([minify as AcceptedPlugin]);
 
     const { css } = processor.process(options.source).sync();
 

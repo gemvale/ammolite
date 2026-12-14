@@ -4,6 +4,7 @@ import type { Format, Partial } from "ts-vista";
 import type { CodegenResult } from "#/ast/codegen";
 
 import { codegen } from "#/ast/codegen";
+
 import { version } from "../../package.json";
 
 type BundlerName = "webpack" | "rspack" | "rollup" | "vite" | "unknown";
@@ -155,14 +156,14 @@ const updateCompilerContext = (
 ): CompilerContext => {
     let result: CompilerContext = context;
 
-    if (options.file) {
+    if (options.file !== void 0 && options.file !== "") {
         result = {
             ...result,
             file: options.file,
         };
     }
 
-    if ("code" in options && options.code) {
+    if ("code" in options && options.code !== void 0 && options.code !== "") {
         result = {
             ...result,
             code: options.code,
@@ -171,7 +172,7 @@ const updateCompilerContext = (
 
     if ("program" in options && options.program) {
         const codegenResult: CodegenResult = codegen({
-            file: context.file ?? options.file,
+            file: context.file,
             program: options.program,
         });
 
