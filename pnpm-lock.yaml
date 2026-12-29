@@ -10,8 +10,8 @@ catalogs:
       specifier: ~0.23.13
       version: 0.23.13
     '@types/react':
-      specifier: ^19.3.0
-      version: 19.3.0
+      specifier: ^19.3.4
+      version: 19.3.4
     '@types/react-dom':
       specifier: ^19.2.4
       version: 19.3.0
@@ -208,7 +208,7 @@ importers:
         version: link:../../plugins/unplugin
       '@types/react':
         specifier: catalog:dep
-        version: 19.3.0
+        version: 19.3.4
 
   examples/merge:
     dependencies:
@@ -224,7 +224,7 @@ importers:
         version: link:../../plugins/unplugin
       '@types/react':
         specifier: catalog:dep
-        version: 19.3.0
+        version: 19.3.4
 
   examples/set-variables:
     dependencies:
@@ -240,7 +240,7 @@ importers:
         version: link:../../plugins/unplugin
       '@types/react':
         specifier: catalog:dep
-        version: 19.3.0
+        version: 19.3.4
 
   packages/compiler:
     dependencies:
@@ -389,10 +389,10 @@ importers:
         version: link:../../plugins/postcss
       '@types/react':
         specifier: catalog:dep
-        version: 19.3.0
+        version: 19.3.4
       '@types/react-dom':
         specifier: catalog:dep
-        version: 19.3.0(@types/react@19.3.0)
+        version: 19.3.0(@types/react@19.3.4)
       postcss-flexbugs-fixes:
         specifier: catalog:dep
         version: 5.0.2(postcss@8.5.23)
@@ -426,10 +426,10 @@ importers:
         version: link:../../plugins/postcss
       '@types/react':
         specifier: catalog:dep
-        version: 19.3.0
+        version: 19.3.4
       '@types/react-dom':
         specifier: catalog:dep
-        version: 19.3.0(@types/react@19.3.0)
+        version: 19.3.0(@types/react@19.3.4)
       postcss-flexbugs-fixes:
         specifier: catalog:dep
         version: 5.0.2(postcss@8.5.23)
@@ -492,10 +492,10 @@ importers:
         version: 2.1.1(@rsbuild/core@1.5.0(@emnapi/core@1.10.0)(@emnapi/runtime@1.11.3))
       '@types/react':
         specifier: catalog:dep
-        version: 19.3.0
+        version: 19.3.4
       '@types/react-dom':
         specifier: catalog:dep
-        version: 19.3.0(@types/react@19.3.0)
+        version: 19.3.0(@types/react@19.3.4)
 
   templates/rsbuild-postcss:
     dependencies:
@@ -523,10 +523,10 @@ importers:
         version: 2.1.1(@rsbuild/core@1.5.0(@emnapi/core@1.10.0)(@emnapi/runtime@1.11.3))
       '@types/react':
         specifier: catalog:dep
-        version: 19.3.0
+        version: 19.3.4
       '@types/react-dom':
         specifier: catalog:dep
-        version: 19.3.0(@types/react@19.3.0)
+        version: 19.3.0(@types/react@19.3.4)
 
   templates/vite:
     dependencies:
@@ -545,10 +545,10 @@ importers:
         version: link:../../plugins/unplugin
       '@types/react':
         specifier: catalog:dep
-        version: 19.3.0
+        version: 19.3.4
       '@types/react-dom':
         specifier: catalog:dep
-        version: 19.3.0(@types/react@19.3.0)
+        version: 19.3.0(@types/react@19.3.4)
       '@vitejs/plugin-react':
         specifier: ^6.1.2
         version: 6.1.2(vite@7.0.0(@types/node@22.20.8)(jiti@2.6.1)(lightningcss@1.33.0)(terser@5.49.0))
@@ -576,10 +576,10 @@ importers:
         version: link:../../plugins/unplugin
       '@types/react':
         specifier: catalog:dep
-        version: 19.3.0
+        version: 19.3.4
       '@types/react-dom':
         specifier: catalog:dep
-        version: 19.3.0(@types/react@19.3.0)
+        version: 19.3.0(@types/react@19.3.4)
       '@vitejs/plugin-react':
         specifier: ^6.1.2
         version: 6.1.2(vite@7.0.0(@types/node@22.20.8)(jiti@2.6.1)(lightningcss@1.33.0)(terser@5.49.0))
@@ -607,10 +607,10 @@ importers:
         version: 1.16.18(@swc/helpers@0.5.24)
       '@types/react':
         specifier: catalog:dep
-        version: 19.3.0
+        version: 19.3.4
       '@types/react-dom':
         specifier: catalog:dep
-        version: 19.3.0(@types/react@19.3.0)
+        version: 19.3.0(@types/react@19.3.4)
       clean-webpack-plugin:
         specifier: ^4.0.0
         version: 4.0.0(webpack-cli@8.0.0)(webpack@5.76.0)
@@ -662,10 +662,10 @@ importers:
         version: 1.16.18(@swc/helpers@0.5.24)
       '@types/react':
         specifier: catalog:dep
-        version: 19.3.0
+        version: 19.3.4
       '@types/react-dom':
         specifier: catalog:dep
-        version: 19.3.0(@types/react@19.3.0)
+        version: 19.3.0(@types/react@19.3.4)
       clean-webpack-plugin:
         specifier: ^4.0.0
         version: 4.0.0(webpack-cli@8.0.0)(webpack@5.76.0)
@@ -757,10 +757,10 @@ importers:
         version: link:../core
       '@types/react':
         specifier: catalog:dep
-        version: 19.3.0
+        version: 19.3.4
       '@types/react-dom':
         specifier: catalog:dep
-        version: 19.3.0(@types/react@19.3.0)
+        version: 19.3.0(@types/react@19.3.4)
       postcss:
         specifier: catalog:dev
         version: 8.5.0
@@ -794,10 +794,10 @@ importers:
         version: link:../core
       '@types/react':
         specifier: catalog:dep
-        version: 19.3.0
+        version: 19.3.4
       '@types/react-dom':
         specifier: catalog:dep
-        version: 19.3.0(@types/react@19.3.0)
+        version: 19.3.0(@types/react@19.3.4)
       postcss:
         specifier: catalog:dev
         version: 8.5.0
@@ -3681,8 +3681,8 @@ packages:
     peerDependencies:
       '@types/react': ^19.3.0
 
-  '@types/react@19.3.0':
-    resolution: {integrity: sha512-N0rFCuH9YoxG9/m61l9MfpJKfmLOVU0em7ipIz6TRgSSkvReLB9vL85GB+yr8Bs5leqpvg96JSwF4ZS1s4viQg==}
+  '@types/react@19.3.4':
+    resolution: {integrity: sha512-T+yZThgNTZ3fbdj82vUZZMO8JtHd6YiHXHhd65LkIyi8wrWmc3rMXgQsFM0M7AqNqkr+A0Yvvg9+Do6MlK5GbA==}
 
   '@types/send@1.2.1':
     resolution: {integrity: sha512-arsCikDvlU99zl1g69TcAB3mzZPpxgw0UQnaHeC1Nwb015xp8bknZv5rIfri9xTOcMuaVgvabfIRA7PSZVuZIQ==}
@@ -8302,11 +8302,11 @@ snapshots:
 
   '@types/range-parser@1.2.7': {}
 
-  '@types/react-dom@19.3.0(@types/react@19.3.0)':
+  '@types/react-dom@19.3.0(@types/react@19.3.4)':
     dependencies:
-      '@types/react': 19.3.0
+      '@types/react': 19.3.4
 
-  '@types/react@19.3.0':
+  '@types/react@19.3.4':
     dependencies:
       csstype: 3.2.3
 
