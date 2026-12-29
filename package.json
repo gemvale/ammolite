@@ -7,7 +7,7 @@
         "@apst/tsconfig": "^1.0.0",
         "@apst/tsdown": "~0.6.0",
         "@types/node": "^22.20.8",
-        "oxfmt": "~0.82.0",
+        "oxfmt": "~0.84.0",
         "oxlint": "^1.97.0",
         "oxlint-tsgolint": "^7.0.2009",
         "tsdown": "catalog:dep",
